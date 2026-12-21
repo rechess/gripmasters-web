@@ -14,6 +14,7 @@
   <meta property="og:description" content="El coche más barato de la parrilla. Rumbo a unas 24 horas. Temporada 2027 ADCC.">
   <meta property="og:image" content="images/hero.jpg">
   <title>GripMasters — Motorsport low cost real</title>
+  <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("js-split");</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -84,22 +85,27 @@
     .menu-btn[aria-expanded="true"] span:nth-child(3) { transform:translateY(-6px) rotate(-45deg); }
 
     /* ---------- hero ---------- */
-    .hero { position:relative; min-height:clamp(680px, 100svh, 980px); display:flex; flex-direction:column; justify-content:flex-end; overflow:hidden; isolation:isolate; }
-    .hero-bg { position:absolute; inset:0; z-index:-2; background:url('images/hero.jpg') 62% 55%/cover; transform:scale(1.06); animation:heroZoom 14s ease-out forwards; }
-    @keyframes heroZoom { to { transform:scale(1); } }
-    .hero::before { content:""; position:absolute; inset:0; z-index:-1; background:
+    .hero-scroll { position:relative; height:calc(max(680px, 100svh) + 75svh); }
+    .hero { --p:0; --tlx:58%; --tly:13%; --trx:97%; --try:8%; --brx:94%; --bry:88%; --blx:53%; --bly:93%;
+      position:sticky; top:0; height:max(680px, 100svh); display:flex; flex-direction:column; justify-content:flex-end; overflow:hidden; isolation:isolate; }
+    .hero-bg { position:absolute; inset:0; z-index:-2; background:url('images/hero.jpg') 62% 55%/cover;
+      transform:scale(calc(1.14 - .14 * var(--p)));
+      clip-path:polygon(calc(var(--tlx) * (1 - var(--p))) calc(var(--tly) * (1 - var(--p))),
+                        calc(var(--trx) + (100% - var(--trx)) * var(--p)) calc(var(--try) * (1 - var(--p))),
+                        calc(var(--brx) + (100% - var(--brx)) * var(--p)) calc(var(--bry) + (100% - var(--bry)) * var(--p)),
+                        calc(var(--blx) * (1 - var(--p))) calc(var(--bly) + (100% - var(--bly)) * var(--p))); }
+    .hero-content { opacity:calc(1 - var(--p) * 1.7); transform:translateY(calc(var(--p) * -70px)); }
+    .hero-num { opacity:calc(1 - var(--p)); }
+    .hero::before { content:""; position:absolute; inset:0; z-index:-1; opacity:calc(1 - .65 * var(--p)); background:
       linear-gradient(90deg, rgba(11,11,12,.95) 0%, rgba(11,11,12,.78) 38%, rgba(11,11,12,.15) 72%),
       linear-gradient(0deg, var(--ink) 0%, rgba(11,11,12,0) 38%),
       linear-gradient(180deg, rgba(11,11,12,.7) 0%, rgba(11,11,12,0) 22%); }
     .hero-num { position:absolute; right:-2vw; top:8vh; z-index:-1; font-family:var(--display); font-weight:700; font-size:clamp(14rem, 36vw, 34rem); line-height:.8; color:transparent; -webkit-text-stroke:2px rgba(255,255,255,.14); pointer-events:none; user-select:none; }
-    .hero-content { padding:150px 0 48px; }
-    .hero h1 { margin:22px 0 26px; max-width:11ch; }
-    .hero h1 .red { display:inline-block; }
-    .hero .lead { max-width:50ch; }
-    .hero-actions { display:flex; flex-wrap:wrap; gap:14px; margin-top:34px; }
-    .hero-foot { display:grid; grid-template-columns:1fr auto; align-items:end; gap:32px; padding:34px 0 40px; border-top:1px solid rgba(255,255,255,.14); margin-top:56px; }
-    .hero-meta { display:flex; flex-wrap:wrap; gap:10px 34px; font-family:var(--display); font-size:.9rem; letter-spacing:.16em; text-transform:uppercase; color:#bdbdbd; }
-    .hero-meta b { color:#fff; font-weight:500; }
+    .hero-content { padding:118px 0 0; }
+    .hero h1 { margin:18px 0 22px; max-width:11ch; font-size:min(9.2vw, 8.6rem, 10svh); }
+    .hero .lead { max-width:62ch; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:14px; }
+    .hero-row { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:24px 32px; margin-top:28px; padding-bottom:44px; }
     .countdown { display:flex; align-items:stretch; background:rgba(11,11,12,.7); backdrop-filter:blur(10px); border:1px solid rgba(255,255,255,.14); }
     .countdown-label { padding:14px 20px; border-right:1px solid rgba(255,255,255,.14); }
     .countdown-label small { display:block; font-family:var(--display); color:var(--red); font-size:.75rem; letter-spacing:.24em; text-transform:uppercase; }
@@ -150,14 +156,27 @@
     .story-media .badge span { display:block; font-size:.68rem; letter-spacing:.16em; margin-top:4px; color:#ddd; }
 
     /* ---------- por qué ---------- */
-    .why-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:2px; background:var(--paper-line); border:2px solid var(--paper-line); }
-    .why { background:var(--paper); padding:34px 28px 36px; position:relative; transition:background .25s, color .25s; }
-    .why:hover { background:var(--ink); color:var(--text); }
-    .why:hover p { color:#bdbcb8; }
+    .bento { display:grid; grid-template-columns:repeat(4, 1fr); grid-template-rows:repeat(2, minmax(270px, auto)); grid-template-areas:"a a b c" "a a d e"; gap:14px; }
+    .bt { position:relative; overflow:hidden; padding:30px 28px 32px; background:#fff; border:1px solid var(--paper-line); color:var(--ink); }
+    .bt-a { grid-area:a; display:flex; align-items:flex-end; min-height:560px; color:#fff; border:0; padding:clamp(26px, 3vw, 44px); }
+    .bt-b { grid-area:b; } .bt-c { grid-area:c; } .bt-d { grid-area:d; background:var(--ink); color:var(--text); border-color:var(--ink); } .bt-e { grid-area:e; }
+    .bt-img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; }
+    .bt-a::after { content:""; position:absolute; inset:0; z-index:0; background:linear-gradient(0deg, rgba(11,11,12,.92) 0%, rgba(11,11,12,.35) 55%, rgba(11,11,12,.05) 100%); }
+    .bt-body { position:relative; z-index:1; max-width:520px; }
+    .bt-a h3 { font-size:clamp(2rem, 3.4vw, 3rem) !important; }
+    .bt-a p { color:#d6d4cf !important; font-size:1.05rem !important; }
+    .bt-c { display:block; min-height:270px; border:0; padding:0; }
+    .bt-c .bt-img { transition:transform 1.6s cubic-bezier(.2,.7,.2,1), filter .4s; }
+    .bt-c:hover .bt-img { transform:scale(1.07); filter:saturate(1.15); }
+    .bt-tag { position:absolute; z-index:1; left:0; bottom:22px; display:inline-flex; align-items:center; gap:10px; padding:12px 18px 12px 20px; background:var(--red); color:#fff; font-family:var(--display); font-size:1rem; letter-spacing:.14em; text-transform:uppercase; clip-path:polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%); padding-right:28px; }
+    .bt-tag svg { width:18px; height:18px; transition:transform .2s; }
+    .bt-c:hover .bt-tag svg { transform:translateX(5px); }
+    .bt-d p { color:#bdbcb8 !important; }
     .why-n { font-family:var(--display); font-size:.85rem; letter-spacing:.2em; color:var(--red); }
-    .why-ico { width:46px; height:46px; margin:26px 0 22px; color:var(--red); }
-    .why h3 { margin:0 0 12px; font-family:var(--display); font-weight:500; font-size:1.5rem; line-height:1.05; text-transform:uppercase; }
-    .why p { margin:0; font-size:.96rem; color:var(--muted-dark); transition:color .25s; }
+    .why-ico { width:42px; height:42px; margin:22px 0 18px; color:var(--red); }
+    .bt h3 { margin:0 0 12px; font-family:var(--display); font-weight:500; font-size:1.5rem; line-height:1.05; text-transform:uppercase; }
+    .bt p { margin:0; font-size:.96rem; color:var(--muted-dark); }
+    .bt h3 { margin-top:0; }
 
     /* ---------- mapa de espacios ---------- */
     .livery { display:grid; grid-template-columns:1.55fr 1fr; gap:28px; align-items:stretch; }
@@ -224,16 +243,19 @@
     .mods-title { font-family:var(--display); font-size:.82rem; letter-spacing:.22em; text-transform:uppercase; color:var(--muted); margin-bottom:14px; }
     .mods { list-style:none; padding:0; margin:0; display:flex; flex-wrap:wrap; gap:8px; }
     .mods li { padding:7px 13px; border:1px solid var(--line); font-size:.86rem; color:#d6d4cf; }
-    .gallery { display:grid; grid-template-columns:repeat(6,1fr); grid-auto-rows:118px; gap:10px; position:sticky; top:100px; }
     .car > * { min-width:0; }
-    .g-item { position:relative; overflow:hidden; border:0; padding:0; background:var(--ink-3); cursor:zoom-in; }
-    .g-item img { width:100%; height:100%; object-fit:cover; transition:transform .5s ease, filter .3s; filter:saturate(.92); }
-    .g-item:hover img, .g-item:focus-visible img { transform:scale(1.06); filter:saturate(1.1); }
+    .car-info { position:sticky; top:110px; }
+    .car-photos { display:grid; gap:18px; }
+    .g-item { position:relative; display:block; width:100%; overflow:hidden; border:0; padding:0; background:var(--ink-3); cursor:zoom-in; }
+    .g-item.land { aspect-ratio:3/2; }
+    .g-item.port { aspect-ratio:4/5; width:68%; justify-self:end; }
+    .g-item.port.left { justify-self:start; }
+    .g-item img { width:100%; height:100%; object-fit:cover; filter:saturate(.92); }
     .g-item::after { content:""; position:absolute; inset:0; box-shadow:inset 0 0 0 0 var(--red); transition:box-shadow .2s; }
     .g-item:hover::after, .g-item:focus-visible::after { box-shadow:inset 0 0 0 3px var(--red); }
-    .g1 { grid-column:span 4; grid-row:span 3; }
-    .g2 { grid-column:span 2; grid-row:span 3; }
-    .g3, .g4, .g5 { grid-column:span 2; grid-row:span 2; }
+    .wipe.in.g-item:hover img, .wipe.in.g-item:focus-visible img { transform:scale(1.05); filter:saturate(1.1); transition:transform .6s ease, filter .3s; }
+    .cp-n { position:absolute; left:0; bottom:16px; z-index:1; padding:6px 14px 6px 12px; background:rgba(11,11,12,.85); font-family:var(--display); font-size:.82rem; letter-spacing:.2em; color:#fff; }
+    .cp-n::after { content:" / 07"; color:#777; }
 
     /* ---------- temporada ---------- */
     .road { display:grid; grid-template-columns:repeat(3,1fr); margin-bottom:64px; position:relative; }
@@ -367,6 +389,40 @@
     .flag-done small { display:block; margin-top:10px; color:#7d8085; }
     .flag-done .btn { margin-top:22px; }
 
+    /* ---------- títulos: líneas que suben desde una máscara ---------- */
+    html.js-split :is(h1.h-xl, h2.h-lg, h2.h-xl):not(.split-ready) { visibility:hidden; animation:splitFallback 0s 2.5s forwards; }
+    @keyframes splitFallback { to { visibility:visible; } }
+    .ln { display:block; overflow:hidden; padding:.14em 0 .05em; margin:-.14em 0 -.05em; }
+    .ln-i { display:block; transform:translateY(110%); transition:transform 1s cubic-bezier(.2,.85,.2,1); transition-delay:calc(var(--i) * .09s); }
+    .split-ready.in .ln-i { transform:none; }
+
+    /* ---------- fotos que se revelan en diagonal ---------- */
+    .wipe { clip-path:polygon(0 0, 0 0, -18% 100%, -18% 100%); transition:clip-path 1.15s cubic-bezier(.7,0,.2,1); }
+    .wipe.in { clip-path:polygon(0 0, 118% 0, 100% 100%, -18% 100%); }
+    .wipe img { transform:scale(1.16); transition:transform 1.6s cubic-bezier(.2,.7,.2,1); }
+    .wipe.in img { transform:scale(1); }
+
+    /* ---------- grano de película ---------- */
+    body::after { content:""; position:fixed; inset:0; z-index:95; pointer-events:none; opacity:.09;
+      background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.6 -.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+    /* ---------- visor: transición nativa ---------- */
+    ::view-transition-group(lbphoto) { animation-duration:.5s; animation-timing-function:cubic-bezier(.2,.8,.2,1); }
+    ::view-transition-old(root), ::view-transition-new(root) { animation-duration:.35s; }
+
+    /* ---------- progreso: línea en la cabecera + vuelta al circuito ---------- */
+    .topbar::after { content:""; position:absolute; left:0; right:0; bottom:-1px; height:2px; background:var(--red); transform-origin:left; transform:scaleX(var(--sp, 0)); }
+    .lap { position:fixed; right:22px; bottom:22px; z-index:60; height:60px; padding:0 20px 0 10px; display:flex; align-items:center; gap:12px; border-radius:30px; border:1px solid var(--line); background:rgba(11,11,12,.88); backdrop-filter:blur(10px); color:#fff; cursor:pointer; opacity:0; transform:translateY(16px) scale(.94); pointer-events:none; transition:opacity .35s, transform .35s, border-color .2s; }
+    .lap.show { opacity:1; transform:none; pointer-events:auto; }
+    .lap:hover { border-color:var(--red); }
+    .lap svg { width:44px; height:44px; overflow:visible; flex-shrink:0; }
+    .lap-base { fill:none; stroke:#34363b; stroke-width:8; stroke-linejoin:round; }
+    .lap-prog { fill:none; stroke:var(--red); stroke-width:8; stroke-linejoin:round; stroke-linecap:round; }
+    .lap-car { fill:#fff; stroke:var(--red); stroke-width:3; }
+    .lap-txt { display:flex; flex-direction:column; align-items:flex-start; line-height:1; text-align:left; }
+    .lap-txt small { font-family:var(--display); font-size:.62rem; letter-spacing:.22em; text-transform:uppercase; color:var(--muted); margin-bottom:4px; }
+    .lap-pct { font-family:var(--display); font-size:1.25rem; font-weight:600; font-variant-numeric:tabular-nums; min-width:3ch; }
+
     /* ---------- animaciones de entrada ---------- */
     .reveal { opacity:0; transform:translateY(28px); transition:opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
     .reveal.in { opacity:1; transform:none; }
@@ -375,16 +431,32 @@
       html { scroll-behavior:auto; }
       *, *::before, *::after { animation:none !important; transition:none !important; }
       .reveal { opacity:1; transform:none; }
+      .hero-scroll { height:auto; }
+      .hero { position:relative; }
+      .hero-bg { clip-path:none; transform:none; }
+      .wipe { clip-path:none; } .wipe img { transform:none; }
     }
 
     /* ---------- responsive ---------- */
+    @media (max-width:600px) {
+      .hero-scroll { height:auto; }
+      .hero { position:relative; height:auto; min-height:max(640px, 100svh); }
+      .hero-content { padding-bottom:0; }
+    }
+    .hero-scroll.unpin { height:auto; }
+    .hero-scroll.unpin .hero { position:relative; height:auto; min-height:max(640px, 100svh); }
     @media (max-width:1080px) {
-      .why-grid { grid-template-columns:repeat(2,1fr); }
       .livery { grid-template-columns:1fr; }
       .zone-detail { min-height:0; }
       .zone-list { display:grid; grid-template-columns:1fr 1fr; }
       .car { grid-template-columns:1fr; }
-      .gallery { position:static; }
+      .car-info { position:static; }
+      .car-photos { display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; margin-inline:calc((100vw - 100%) / -2); padding:0 calc((100vw - 100%) / 2) 8px; scrollbar-width:none; }
+      .car-photos::-webkit-scrollbar { display:none; }
+      .g-item.land, .g-item.port { flex:0 0 auto; height:min(50vw, 420px); width:auto; scroll-snap-align:center; }
+      .car-photos .wipe { clip-path:none; } .car-photos .wipe img { transform:none; }
+      .bento { grid-template-columns:1fr 1fr; grid-template-rows:none; grid-template-areas:"a a" "b c" "d e"; }
+      .bt-a { min-height:440px; }
       .races { grid-template-columns:repeat(3,1fr); }
       .partners { grid-template-columns:repeat(2,1fr); }
     }
@@ -398,7 +470,6 @@
       .topbar { background:rgba(11,11,12,.92); backdrop-filter:blur(14px); }
     }
     @media (max-width:880px) {
-      .hero-foot { grid-template-columns:1fr; }
       .stats-grid { grid-template-columns:repeat(2,1fr); }
       .stat:nth-child(3)::before { display:none; }
       .stat:nth-child(n+3) { border-top:1px solid rgba(255,255,255,.25); }
@@ -430,13 +501,13 @@
       .route { stroke-width:5; } .route-base { stroke-width:3; }
       @keyframes ringM { 0% { transform:scale(2); opacity:.9; } 100% { transform:scale(4); opacity:0; } }
       .stat { padding:26px 18px; }
-      .why-grid { grid-template-columns:1fr; }
+      .bento { grid-template-columns:1fr; grid-template-areas:"a" "b" "c" "d" "e"; }
+      .bt-a { min-height:420px; } .bt-c { min-height:300px; }
+      .hero { --tlx:5%; --tly:44%; --trx:97%; --try:38%; --brx:95%; --bry:96%; --blx:3%; --bly:99%; }
+      .lap { height:50px; right:14px; bottom:14px; padding:0 14px 0 8px; gap:8px; } .lap svg { width:36px; height:36px; } .lap-pct { font-size:1.05rem; }
       .zone-list { grid-template-columns:1fr; }
       .hotspot { width:28px; height:28px; margin:-14px 0 0 -14px; }
       .hotspot span { width:18px; height:18px; font-size:.62rem; }
-      .gallery { grid-template-columns:repeat(2,1fr); grid-auto-rows:130px; }
-      .g1 { grid-column:span 2; grid-row:span 2; }
-      .g2, .g3, .g4, .g5 { grid-column:span 1; grid-row:span 2; }
       .car-specs { grid-template-columns:1fr 1fr; }
       .races { grid-template-columns:1fr 1fr; }
       .race { min-height:150px; }
@@ -475,24 +546,19 @@
 
   <main>
     <!-- =============== HERO =============== -->
+    <div class="hero-scroll" id="heroScroll">
     <section class="hero" id="inicio">
       <div class="hero-bg" role="img" aria-label="El Honda Civic #35 de GripMasters en plena curva en circuito"></div>
       <div class="hero-num" aria-hidden="true">35</div>
       <div class="wrap hero-content">
         <div class="kicker">GripMasters Motorsport · Temporada 2027</div>
-        <h1 class="h-xl">El coche <span class="red">más barato</span> de la parrilla</h1>
+        <h1 class="h-xl">El coche <span class="red">más&nbsp;barato</span> de la parrilla</h1>
         <p class="lead">Un Honda Civic con 450.000&nbsp;km, un grupo de amigos y un objetivo: terminar unas 24&nbsp;horas. Buscamos marcas que quieran contar esta historia con nosotros.</p>
+        <div class="hero-row">
         <div class="hero-actions">
           <a class="btn" href="#espacios">Patrocina el #35 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <a class="btn ghost" href="#historia">Conoce el proyecto</a>
         </div>
-
-        <div class="hero-foot">
-          <div class="hero-meta">
-            <span><b>Subcampeones</b> de Catalunya 2026</span>
-            <span><b>Campeonato Catalán</b> de Resistencia</span>
-            <span><b>Honda Civic EK3</b> · #35</span>
-          </div>
           <div class="countdown" id="countdown" aria-live="off">
             <div class="countdown-label">
               <small>Próxima salida</small>
@@ -509,6 +575,7 @@
         </div>
       </div>
     </section>
+    </div>
 
     <!-- =============== CIFRAS =============== -->
     <div class="stats">
@@ -532,7 +599,7 @@
           <p class="quote">No somos el coche más rápido. Somos el que todo el mundo recuerda.</p>
         </div>
         <div class="story-media reveal d2">
-          <figure>
+          <figure class="wipe">
             <img class="main" src="images/team.jpg" alt="El equipo GripMasters con el trofeo de subcampeones en el paddock" loading="lazy" width="1600" height="1067">
             <figcaption>Equipo GripMasters · Castellolí</figcaption>
           </figure>
@@ -551,26 +618,32 @@
           </div>
           <p class="reveal d1">Patrocinar a GripMasters no es comprar una pegatina: es asociar tu marca a una historia de esfuerzo, ingenio y superación que la gente quiere seguir.</p>
         </div>
-        <div class="why-grid">
-          <article class="why reveal">
-            <div class="why-n">01</div>
-            <svg class="why-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M8 40V18l16-10 16 10v22"/><path d="M18 40V28h12v12"/><path d="M4 40h40"/></svg>
-            <h3>Una historia que se cuenta sola</h3>
-            <p>El pequeño contra los grandes: un Civic de 450.000&nbsp;km rumbo a unas 24&nbsp;horas. Un relato cercano, auténtico y fácil de recordar.</p>
+        <div class="bento">
+          <article class="bt bt-a wipe">
+            <img class="bt-img" src="images/other-projects.jpg" alt="El #35 en carrera por delante de un BMW y un Golf" loading="lazy">
+            <div class="bt-body">
+              <div class="why-n">01</div>
+              <h3>Una historia que se cuenta sola</h3>
+              <p>El pequeño contra los grandes: un Civic de 450.000&nbsp;km rumbo a unas 24&nbsp;horas. Un relato cercano, auténtico y fácil de recordar.</p>
+            </div>
           </article>
-          <article class="why reveal d1">
+          <article class="bt bt-b reveal">
             <div class="why-n">02</div>
             <svg class="why-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="24" cy="24" r="8"/><path d="M2 24s8-14 22-14 22 14 22 14-8 14-22 14S2 24 2 24z"/></svg>
             <h3>Visibilidad en pista y paddock</h3>
             <p>Tu logo en el #35 durante las cinco pruebas del Campeonato Catalán de Resistencia y en cada foto de carrera.</p>
           </article>
-          <article class="why reveal d2">
+          <a class="bt bt-c wipe" href="#espacios">
+            <img class="bt-img" src="images/civic-door-35.jpg" alt="" loading="lazy">
+            <span class="bt-tag">Tu logo, aquí <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+          <article class="bt bt-d reveal d1">
             <div class="why-n">03</div>
             <svg class="why-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="4" y="10" width="40" height="28" rx="3"/><path d="M20 18l10 6-10 6z"/></svg>
             <h3>Contenido todo el año</h3>
             <p>Vídeos a bordo, preparación del coche y el día a día del equipo en YouTube e Instagram. Tu marca vive más allá del fin de semana.</p>
           </article>
-          <article class="why reveal d3">
+          <article class="bt bt-e reveal d2">
             <div class="why-n">04</div>
             <svg class="why-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M28 6l-4 14h14L20 42l4-16H10z"/></svg>
             <h3>Tu producto, puesto a prueba</h3>
@@ -592,7 +665,7 @@
         </div>
 
         <div class="livery reveal">
-          <div class="livery-stage" id="liveryStage">
+          <div class="livery-stage wipe" id="liveryStage">
             <img src="images/civic-ek3.jpg" alt="Honda Civic EK3 #35 de GripMasters, vista tres cuartos delantera" loading="lazy" width="1600" height="1066">
             <div class="stage-tag">Honda Civic EK3 · #35</div>
           </div>
@@ -678,7 +751,7 @@
     <section class="sec" id="coche">
       <div class="wrap">
         <div class="car">
-          <div class="reveal">
+          <div class="car-info reveal">
             <div class="kicker">05 · El coche</div>
             <h2 class="h-lg" style="margin-top:18px">Honda Civic<br><span class="red">EK3</span> · #35</h2>
             <p class="lead" style="margin-top:22px">Un humilde Civic preparado con el menor presupuesto posible y mucho ingenio. Fiable, honesto y con más kilómetros que casi nadie en la parrilla.</p>
@@ -703,12 +776,14 @@
               <li>Admisión AliExpress</li>
             </ul>
           </div>
-          <div class="gallery reveal d2" id="gallery" aria-label="Galería del Honda Civic #35">
-            <button type="button" class="g-item g1"><img src="images/civic-curb.jpg" alt="Honda Civic EK3 atacando el piano en circuito" loading="lazy"></button>
-            <button type="button" class="g-item g2"><img src="images/civic-door-35.jpg" alt="Detalle lateral con el dorsal 35 y la decoración Petrolheart" loading="lazy"></button>
-            <button type="button" class="g-item g3"><img src="images/civic-cockpit.jpg" alt="Interior con baquet GT2i, arneses y jaula antivuelco" loading="lazy"></button>
-            <button type="button" class="g-item g4"><img src="images/other-projects.jpg" alt="El #35 en carrera por delante de un BMW y un Golf" loading="lazy"></button>
-            <button type="button" class="g-item g5"><img src="images/civic-34-front.jpg" alt="Vista tres cuartos delantera del Honda Civic EK3" loading="lazy"></button>
+          <div class="car-photos" id="gallery" aria-label="Galería del Honda Civic #35">
+            <button type="button" class="g-item land wipe"><img src="images/civic-curb.jpg" alt="Honda Civic EK3 atacando el piano en circuito" loading="lazy"><span class="cp-n">01</span></button>
+            <button type="button" class="g-item port wipe"><img src="images/civic-door-35.jpg" alt="Detalle lateral con el dorsal 35 y la decoración Petrolheart" loading="lazy"><span class="cp-n">02</span></button>
+            <button type="button" class="g-item land wipe"><img src="images/civic-cockpit.jpg" alt="Interior con baquet GT2i, arneses y jaula antivuelco" loading="lazy"><span class="cp-n">03</span></button>
+            <button type="button" class="g-item port left wipe"><img src="images/civic-drivers.jpg" alt="Nombres de los pilotos en la ventanilla trasera" loading="lazy"><span class="cp-n">04</span></button>
+            <button type="button" class="g-item land wipe"><img src="images/other-projects.jpg" alt="El #35 en carrera por delante de un BMW y un Golf" loading="lazy"><span class="cp-n">05</span></button>
+            <button type="button" class="g-item port wipe"><img src="images/civic-front.jpg" alt="Vista frontal del Honda Civic EK3" loading="lazy"><span class="cp-n">06</span></button>
+            <button type="button" class="g-item land wipe"><img src="images/civic-34-front.jpg" alt="Vista tres cuartos delantera del Honda Civic EK3" loading="lazy"><span class="cp-n">07</span></button>
           </div>
         </div>
       </div>
@@ -869,6 +944,16 @@
     </div>
   </footer>
 
+  <!-- =============== VUELTA AL CIRCUITO (progreso) =============== -->
+  <button type="button" class="lap" id="lap" aria-label="Volver arriba" title="Volver arriba">
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      <path class="lap-base" d="M22 70C12 70 9 56 17 49L35 33C41 27 38 17 48 14L78 12C90 11 93 26 84 32L70 42C64 47 69 54 77 56L85 59C95 63 93 85 80 86L31 86C21 86 22 78 22 70Z"/>
+      <path class="lap-prog" id="lapProg" d="M22 70C12 70 9 56 17 49L35 33C41 27 38 17 48 14L78 12C90 11 93 26 84 32L70 42C64 47 69 54 77 56L85 59C95 63 93 85 80 86L31 86C21 86 22 78 22 70Z"/>
+      <circle class="lap-car" id="lapCar" r="5" cx="22" cy="70"/>
+    </svg>
+    <span class="lap-txt"><small>Vuelta</small><span class="lap-pct" id="lapPct">0%</span></span>
+  </button>
+
   <!-- =============== BANDERA A CUADROS =============== -->
   <div class="flag-done" id="flagDone" role="dialog" aria-modal="true" aria-labelledby="flagTitle" hidden>
     <div class="flag-wrap"><div class="flag" id="flagGrid"></div></div>
@@ -1021,23 +1106,46 @@
     const lb = document.getElementById("lightbox"), lbImg = document.getElementById("lbImg"), lbCount = document.getElementById("lbCount");
     const lbClose = document.getElementById("lbClose");
     let cur = 0, lastFocus = null, touchX = 0;
-    const show = i => { cur = (i + photos.length) % photos.length; lbImg.src = photos[cur].src; lbImg.alt = photos[cur].alt; lbCount.textContent = (cur+1) + " / " + photos.length; };
-    const openLb = i => { lastFocus = document.activeElement; show(i); lb.hidden = false; document.body.style.overflow = "hidden"; lbClose.focus(); };
-    const closeLb = () => { lb.hidden = true; document.body.style.overflow = ""; if (lastFocus) lastFocus.focus(); };
+    const RMQ = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const canVT = !!document.startViewTransition && !RMQ;
+    const thumb = i => gItems[i].querySelector("img");
+    const setSrc = async i => {
+      cur = (i + photos.length) % photos.length;
+      lbImg.src = photos[cur].src; lbImg.alt = photos[cur].alt; lbCount.textContent = (cur+1) + " / " + photos.length;
+      try { await lbImg.decode(); } catch (e) {}
+    };
+    // una transición interrumpida rechaza «ready»: se ignora (no es un error)
+    const vt = fn => { const tr = document.startViewTransition(fn); tr.ready.catch(() => {}); tr.updateCallbackDone.catch(() => {}); return tr; };
+    const step = d => canVT ? vt(() => setSrc(cur + d)) : setSrc(cur + d);
+    const openLb = i => {
+      lastFocus = document.activeElement;
+      const show = async () => { await setSrc(i); lb.hidden = false; document.body.style.overflow = "hidden"; };
+      if (!canVT) { show().then(() => lbClose.focus()); return; }
+      const t = thumb(i); t.style.viewTransitionName = "lbphoto";
+      const tr = vt(async () => { t.style.viewTransitionName = ""; await show(); lbImg.style.viewTransitionName = "lbphoto"; });
+      tr.finished.finally(() => lbClose.focus());
+    };
+    const closeLb = () => {
+      const done = () => { lb.hidden = true; document.body.style.overflow = ""; };
+      if (!canVT) { done(); if (lastFocus) lastFocus.focus(); return; }
+      const t = thumb(cur);
+      const tr = vt(() => { lbImg.style.viewTransitionName = ""; done(); t.style.viewTransitionName = "lbphoto"; });
+      tr.finished.finally(() => { t.style.viewTransitionName = ""; if (lastFocus) lastFocus.focus(); });
+    };
     gItems.forEach((b, i) => b.addEventListener("click", () => openLb(i)));
     lbClose.addEventListener("click", closeLb);
-    document.getElementById("lbPrev").addEventListener("click", () => show(cur - 1));
-    document.getElementById("lbNext").addEventListener("click", () => show(cur + 1));
+    document.getElementById("lbPrev").addEventListener("click", () => step(-1));
+    document.getElementById("lbNext").addEventListener("click", () => step(1));
     lb.addEventListener("click", e => { if (e.target === lb) closeLb(); });
     document.addEventListener("keydown", e => {
       if (e.key === "Escape" && navlinks.classList.contains("open")) setMenu(false);
       if (lb.hidden) return;
       if (e.key === "Escape") closeLb();
-      else if (e.key === "ArrowLeft") show(cur - 1);
-      else if (e.key === "ArrowRight") show(cur + 1);
+      else if (e.key === "ArrowLeft") step(-1);
+      else if (e.key === "ArrowRight") step(1);
     });
     lb.addEventListener("touchstart", e => { touchX = e.touches[0].clientX; }, { passive:true });
-    lb.addEventListener("touchend", e => { const dx = e.changedTouches[0].clientX - touchX; if (Math.abs(dx) > 45) show(dx > 0 ? cur - 1 : cur + 1); }, { passive:true });
+    lb.addEventListener("touchend", e => { const dx = e.changedTouches[0].clientX - touchX; if (Math.abs(dx) > 45) step(dx > 0 ? -1 : 1); }, { passive:true });
 
     /* ---- animaciones de entrada y contador ---- */
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1132,6 +1240,106 @@
       new IntersectionObserver(([en]) => { mapVisible = en.isIntersecting; if (mapVisible && played) loopCar(); }).observe(document.getElementById("calMap"));
       const io = new IntersectionObserver(([en]) => { if (en.isIntersecting) { io.disconnect(); setTimeout(play, 300); } }, { threshold:.45 });
       io.observe(document.getElementById("calMap"));
+    })();
+
+    /* ---- títulos: se parten en líneas que suben desde una máscara ---- */
+    (() => {
+      if (!document.documentElement.classList.contains("js-split")) return;
+      const heads = [...document.querySelectorAll("h1.h-xl, h2.h-lg, h2.h-xl")];
+      const split = h => {
+        if (!h.dataset.src) h.dataset.src = h.innerHTML;
+        const tmp = document.createElement("div"); tmp.innerHTML = h.dataset.src;
+        const tokens = [];
+        const walk = (node, cls) => node.childNodes.forEach(n => {
+          if (n.nodeType === 3) n.textContent.split(/[ \t\n\r]+/).forEach(w => { if (w) tokens.push({ w, cls }); });
+          else if (n.nodeName === "BR") tokens.push({ br:true });
+          else walk(n, n.getAttribute("class") || cls);
+        });
+        walk(tmp, "");
+        h.textContent = "";
+        tokens.forEach(t => {
+          if (t.br) { h.appendChild(document.createElement("br")); return; }
+          const w = document.createElement("span"); w.className = "w" + (t.cls ? " " + t.cls : ""); w.textContent = t.w;
+          h.appendChild(w); h.appendChild(document.createTextNode(" "));
+        });
+        const lines = []; let top = null; const tol = parseFloat(getComputedStyle(h).fontSize) * .3;
+        h.querySelectorAll(".w").forEach(w => { if (top === null || Math.abs(w.offsetTop - top) > tol) { lines.push([]); top = w.offsetTop; } lines[lines.length - 1].push(w); });
+        h.textContent = "";
+        lines.forEach((ws, i) => {
+          const ln = document.createElement("span"), inner = document.createElement("span");
+          ln.className = "ln"; inner.className = "ln-i"; inner.style.setProperty("--i", i);
+          ws.forEach((w, k) => { inner.appendChild(w); if (k < ws.length - 1) inner.appendChild(document.createTextNode(" ")); });
+          ln.appendChild(inner); h.appendChild(ln);
+        });
+        h.classList.add("split-ready");
+      };
+      let started = false;
+      const start = () => {
+        if (started) return; started = true;
+        heads.forEach(split);
+        pendingWipes.push(...heads); checkWipes();
+        if (window.__fitHero) window.__fitHero();
+        let w = window.innerWidth, t = 0;
+        window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(() => { if (window.innerWidth !== w) { w = window.innerWidth; heads.forEach(split); } }, 200); });
+      };
+      // esperar a Oswald: con la fuente de reserva (más ancha) las líneas se cortarían en otro sitio
+      const fontReady = document.fonts ? document.fonts.load('600 64px "Oswald"').then(() => document.fonts.ready) : Promise.resolve();
+      fontReady.then(start, start);
+      setTimeout(start, 1800);
+      if (document.fonts) document.fonts.addEventListener("loadingdone", () => { if (started) heads.forEach(split); if (window.__fitHero) window.__fitHero(); });
+    })();
+
+    /* ---- fotos que se revelan en diagonal ----
+       (IntersectionObserver tiene en cuenta el clip-path del elemento, que empieza vacío;
+        por eso se comprueba la posición en el bucle de scroll) */
+    let pendingWipes = [...document.querySelectorAll(".wipe")];
+    if (reduce) { pendingWipes.forEach(w => w.classList.add("in")); pendingWipes = []; }
+    const checkWipes = () => {
+      if (!pendingWipes.length) return;
+      const vh = window.innerHeight, vw = window.innerWidth;
+      pendingWipes = pendingWipes.filter(w => {
+        const r = w.getBoundingClientRect();
+        const visible = r.top < vh * .88 && r.bottom > vh * .05 && r.left < vw * .95 && r.right > vw * .05;
+        if (visible) w.classList.add("in");
+        return !visible;
+      });
+    };
+
+    /* ---- scroll: portada cinematográfica, línea de progreso y vuelta al circuito ---- */
+    (() => {
+      const heroScroll = document.getElementById("heroScroll"), heroEl = document.getElementById("inicio");
+      const lap = document.getElementById("lap"), lapProg = document.getElementById("lapProg"), lapCar = document.getElementById("lapCar"), lapPct = document.getElementById("lapPct");
+      const LL = lapProg.getTotalLength(); lapProg.style.strokeDasharray = LL;
+      let ticking = false;
+      const frame = () => {
+        ticking = false;
+        const y = window.scrollY;
+        if (!reduce) {
+          let range = heroScroll.offsetHeight - heroEl.offsetHeight;
+          if (range < 50) range = heroEl.offsetHeight * .7;
+          heroEl.style.setProperty("--p", Math.min(1, Math.max(0, y / Math.max(1, range))).toFixed(4));
+        }
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const sp = Math.min(1, Math.max(0, y / Math.max(1, max)));
+        topbar.style.setProperty("--sp", sp.toFixed(4));
+        lapProg.style.strokeDashoffset = (LL * (1 - sp)).toFixed(2);
+        const q = lapProg.getPointAtLength(LL * sp); lapCar.setAttribute("cx", q.x.toFixed(1)); lapCar.setAttribute("cy", q.y.toFixed(1));
+        lapPct.textContent = Math.round(sp * 100) + "%";
+        lap.classList.toggle("show", y > window.innerHeight * .8);
+        checkWipes();
+      };
+      const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+      const fit = () => {
+        const need = heroEl.querySelector(".hero-content").offsetHeight + 20;
+        heroScroll.classList.toggle("unpin", need > Math.max(680, window.innerHeight));
+      };
+      fit(); window.addEventListener("resize", fit);
+      window.__fitHero = fit;   // se vuelve a medir cuando Oswald ya está cargada (ver títulos)
+      window.addEventListener("scroll", req, { passive:true });
+      window.addEventListener("resize", req);
+      document.getElementById("gallery").addEventListener("scroll", req, { passive:true });
+      frame();
+      lap.addEventListener("click", () => window.scrollTo({ top:0, behavior: reduce ? "auto" : "smooth" }));
     })();
   </script>
 </body>
