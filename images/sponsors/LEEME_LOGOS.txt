@@ -1,0 +1,12 @@
+LOGOS DE COLABORADORES ACTUALES (Bloque 04)
+===========================================
+
+Estado actual en images/sponsors/:
+- gt2i.png:          INTEGRADO (1200x447 px, fondo transparente, tarjeta con clase "logo-light" para que el contorno negro, la barra inferior y el .ES tengan contraste sobre fondo blanco #ffffff). Enlace: https://www.gt2i.es/es/
+- petrolheart.png:   INTEGRADO (364x117 px, texto y trazo en blanco puro con fondo transparente sobre tarjeta oscura #111315). Enlace: https://petrolheart.com/
+- dragy.png:         INTEGRADO (354x159 px, texto en blanco puro con fondo transparente sobre tarjeta oscura #111315). Enlace: https://www.godragy.com/es
+- racing-window.png: INTEGRADO (272x44 px, rojo #e30613 y gris claro #dadada con fondo transparente sobre tarjeta oscura #111315). Enlace: https://racingwindow.com/es/
+
+AJUSTE DE CONTRASTE SI CAMBIAS O AÑADES UN LOGO
+- Añade la clase "logo-invert" al .sponsor-card para pasarlo a blanco, o
+- Añade la clase "logo-light" al .sponsor-card para mostrarlo sobre una pastilla blanca (#ffffff).
