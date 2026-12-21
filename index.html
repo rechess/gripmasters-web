@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#0b0b0c">
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="images/icons/apple-touch-icon.png">
   <meta name="description" content="GripMasters Motorsport: el Honda Civic #35, el coche más barato de la parrilla del Campeonato Catalán de Resistencia. Buscamos marcas que quieran contar esta historia con nosotros.">
   <meta property="og:title" content="GripMasters Motorsport — Patrocina el #35">
   <meta property="og:description" content="El coche más barato de la parrilla. Rumbo a unas 24 horas. Temporada 2027 ADCC.">
@@ -24,7 +28,7 @@
       --max:1240px; --slant:28px;
     }
     *,*::before,*::after { box-sizing:border-box; }
-    html { scroll-behavior:smooth; scroll-padding-top:76px; }
+    html { scroll-behavior:smooth; scroll-padding-top:72px; }
     body { margin:0; background:var(--ink); color:var(--text); font-family:var(--body); font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased; }
     img { max-width:100%; display:block; }
     a { color:inherit; text-decoration:none; }
@@ -53,23 +57,27 @@
     .btn.dark:hover { background:var(--red); }
 
     /* ---------- cabecera ---------- */
-    .topbar { position:fixed; inset:0 0 auto 0; z-index:50; transition:background .3s, border-color .3s; border-bottom:1px solid transparent; }
+    .topbar { --nav-h:100px; --logo-h:60px; position:fixed; inset:0 0 auto 0; z-index:50; transition:background .3s, border-color .3s; border-bottom:1px solid transparent; }
+    .topbar.scrolled { --nav-h:68px; --logo-h:38px; }
     .topbar.scrolled { background:rgba(11,11,12,.92); backdrop-filter:blur(14px); border-color:rgba(255,255,255,.08); }
-    .nav { height:76px; display:flex; align-items:center; gap:24px; }
+    .nav { height:var(--nav-h); display:flex; align-items:center; gap:24px; transition:height .35s cubic-bezier(.2,.7,.2,1); }
     .nav .brand { margin-right:auto; }
-    .brand img { height:40px; width:auto; }
-    .navlinks { display:flex; align-items:center; gap:30px; font-family:var(--display); font-size:.92rem; font-weight:400; letter-spacing:.14em; text-transform:uppercase; }
-    .navlinks a:not(.btn) { color:#cfcfcf; position:relative; padding:6px 0; }
+    .brand img { height:var(--logo-h); width:auto; transition:height .35s cubic-bezier(.2,.7,.2,1); }
+    .navlinks { display:flex; align-items:center; gap:34px; font-family:var(--display); font-size:1.08rem; transition:font-size .35s, gap .35s; font-weight:400; letter-spacing:.14em; text-transform:uppercase; }
+    .navlinks a:not(.btn) { color:#cfcfcf; position:relative; padding:6px 0; white-space:nowrap; }
     .navlinks a:not(.btn)::after { content:""; position:absolute; left:0; right:100%; bottom:0; height:2px; background:var(--red); transition:right .25s; }
     .navlinks a:not(.btn):hover { color:#fff; }
     .navlinks a:not(.btn):hover::after { right:0; }
-    .navlinks .btn { min-height:42px; padding:0 20px; font-size:.88rem; }
+    .navlinks .btn { min-height:50px; padding:0 24px; font-size:1.02rem; transition:min-height .35s, font-size .35s, background .2s, transform .2s; }
+    .topbar.scrolled .navlinks { font-size:.94rem; gap:28px; }
+    .topbar.scrolled .navlinks .btn { min-height:40px; font-size:.9rem; }
     .nav-right { display:flex; align-items:center; gap:26px; }
-    .lang-switch { display:inline-flex; align-items:center; gap:8px; height:34px; padding:0 10px; background:transparent; border:1px solid rgba(255,255,255,.22); color:var(--muted); font-family:var(--display); font-size:.78rem; letter-spacing:.14em; cursor:default; flex-shrink:0; }
+    .lang-switch { display:inline-flex; align-items:center; gap:8px; height:40px; padding:0 12px; transition:height .35s; background:transparent; border:1px solid rgba(255,255,255,.22); color:var(--muted); font-family:var(--display); font-size:.78rem; letter-spacing:.14em; cursor:default; flex-shrink:0; }
     .lang-switch .lang-opt.active { color:#fff; }
     .lang-switch .lang-track { position:relative; width:26px; height:12px; border:1px solid rgba(255,255,255,.35); transform:skewX(-20deg); }
     .lang-switch .lang-track::after { content:""; position:absolute; top:2px; right:2px; width:8px; height:6px; background:var(--red); }
-    .menu-btn { display:none; background:none; border:1px solid rgba(255,255,255,.3); color:#fff; width:46px; height:42px; cursor:pointer; }
+    .topbar.scrolled .lang-switch { height:34px; }
+    .menu-btn { display:none; background:none; border:1px solid rgba(255,255,255,.3); color:#fff; width:48px; height:44px; cursor:pointer; }
     .menu-btn span { display:block; width:20px; height:2px; background:currentColor; margin:4px auto; transition:transform .25s, opacity .25s; }
     .menu-btn[aria-expanded="true"] span:nth-child(1) { transform:translateY(6px) rotate(45deg); }
     .menu-btn[aria-expanded="true"] span:nth-child(2) { opacity:0; }
@@ -338,14 +346,16 @@
       .races { grid-template-columns:repeat(3,1fr); }
       .partners { grid-template-columns:repeat(2,1fr); }
     }
-    @media (max-width:880px) {
-      .navlinks { position:fixed; top:76px; left:0; right:0; flex-direction:column; align-items:flex-start; gap:4px; padding:18px 24px 28px; background:rgba(11,11,12,.98); border-bottom:1px solid var(--line); transform:translateY(-12px); opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; }
+    @media (max-width:1100px) {
+      .navlinks { position:fixed; top:var(--nav-h); left:0; right:0; flex-direction:column; align-items:flex-start; gap:4px; padding:18px 24px 28px; background:rgba(11,11,12,.98); border-bottom:1px solid var(--line); transform:translateY(-12px); opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; }
       .navlinks.open { opacity:1; transform:none; pointer-events:auto; }
       .navlinks a:not(.btn) { padding:12px 0; font-size:1.1rem; }
       .navlinks .btn { margin-top:12px; }
       .menu-btn { display:block; }
       .nav-right { gap:12px; }
       .topbar { background:rgba(11,11,12,.92); backdrop-filter:blur(14px); }
+    }
+    @media (max-width:880px) {
       .hero-foot { grid-template-columns:1fr; }
       .stats-grid { grid-template-columns:repeat(2,1fr); }
       .stat:nth-child(3)::before { display:none; }
@@ -362,7 +372,8 @@
     }
     @media (max-width:600px) {
       .wrap { width:calc(100% - 36px); }
-      .brand img { height:34px; }
+      .topbar { --nav-h:80px; --logo-h:44px; }
+      .topbar.scrolled { --nav-h:64px; --logo-h:32px; }
       .hero-content { padding-top:120px; }
       .hero-num { top:14vh; right:-10vw; }
       .countdown { flex-direction:column; }
