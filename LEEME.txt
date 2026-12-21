@@ -1,0 +1,13 @@
+GRIPMASTERS — web del equipo
+============================
+
+ARCHIVOS
+- index.html: web completa (HTML, CSS y JavaScript en un solo archivo), orientada a captar patrocinadores. Secciones: hero con cuenta atrás a la próxima prueba, cifras clave, 01 La historia, 02 Por qué ir con nosotros, 03 Tu marca en el #35 (mapa interactivo de espacios publicitarios sobre el coche; se edita en el array ZONES del script), 04 Formatos de colaboración (Partner técnico / oficial / Main partner), 05 El coche (ficha técnica y galería con visor), 06 Temporada 2027 (hoja de ruta hasta las 24h y calendario ADCC; la prueba "Próxima" y la cuenta atrás se calculan solas a partir de data-date), 07 Colaboradores actuales y 08 Contacto (formulario que abre el correo con el mensaje preparado). Tipografías Oswald e Inter desde Google Fonts.
+- index-anterior.html: versión previa de la web, como copia de seguridad.
+- images/logo.png: logotipo oficial GripMasters Motorsport en blanco con fondo transparente, recortado y ajustado para la cabecera y el pie de página.
+- images/*.jpg: 10 fotografías reales del equipo y del Honda Civic EK3 optimizadas para web.
+- images/sponsors/: contiene los cuatro logos integrados y optimizados: gt2i.png (sobre fondo blanco para respetar sus bordes, barra y .ES en negro), petrolheart.png (en blanco puro con fondo transparente), dragy.png (en blanco puro con fondo transparente) y racing-window.png (en rojo y gris claro con fondo transparente).
+
+PARA VERLA EN TU PC
+1. Descomprime el archivo .zip.
+2. Abre index.html con Chrome, Edge, Firefox o Safari.
