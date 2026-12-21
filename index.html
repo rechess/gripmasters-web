@@ -13,7 +13,7 @@
   <meta property="og:title" content="GripMasters Motorsport — Patrocina el #35">
   <meta property="og:description" content="El coche más barato de la parrilla. Rumbo a unas 24 horas. Temporada 2027 ADCC.">
   <meta property="og:image" content="images/hero.jpg">
-  <title>GripMasters — Motorsport Lowcost Real</title>
+  <title>GripMasters — Motorsport low cost real</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -91,14 +91,7 @@
       linear-gradient(90deg, rgba(11,11,12,.95) 0%, rgba(11,11,12,.78) 38%, rgba(11,11,12,.15) 72%),
       linear-gradient(0deg, var(--ink) 0%, rgba(11,11,12,0) 38%),
       linear-gradient(180deg, rgba(11,11,12,.7) 0%, rgba(11,11,12,0) 22%); }
-    .hero-num { position:absolute; right:-2vw; top:8vh; z-index:-1; font-family:var(--display); font-weight:700; font-size:clamp(14rem, 36vw, 34rem); line-height:.8; color:rgba(208,20,44,0); -webkit-text-stroke:2px rgba(255,255,255,.14); pointer-events:none; user-select:none; animation:idle .14s steps(1) infinite; transition:color .45s, -webkit-text-stroke-color .45s, text-shadow .45s; }
-    .hero-num.hot { color:rgba(208,20,44,.72); -webkit-text-stroke-color:rgba(255,80,90,.9); text-shadow:0 0 80px rgba(208,20,44,.45); }
-    .hero-num.rev { animation:rev .06s steps(1) infinite; }
-    @keyframes idle { 0% { transform:translate(0,0); } 50% { transform:translate(.7px,-.5px); } }
-    @keyframes rev { 0% { transform:translate(-3px,1px) rotate(-.3deg); } 33% { transform:translate(3px,-2px); } 66% { transform:translate(-1px,2px) rotate(.3deg); } }
-    .hero-speed { position:absolute; inset:0; z-index:-1; overflow:hidden; pointer-events:none; }
-    .hero-speed i { position:absolute; left:0; top:0; height:2px; border-radius:2px; background:linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.7) 35%, rgba(255,255,255,0)); will-change:transform; transform-origin:left center; }
-    .hero-speed i.r { height:3px; background:linear-gradient(90deg, rgba(208,20,44,0), rgba(232,30,50,.95) 35%, rgba(208,20,44,0)); }
+    .hero-num { position:absolute; right:-2vw; top:8vh; z-index:-1; font-family:var(--display); font-weight:700; font-size:clamp(14rem, 36vw, 34rem); line-height:.8; color:transparent; -webkit-text-stroke:2px rgba(255,255,255,.14); pointer-events:none; user-select:none; }
     .hero-content { padding:150px 0 48px; }
     .hero h1 { margin:22px 0 26px; max-width:11ch; }
     .hero h1 .red { display:inline-block; }
@@ -484,11 +477,10 @@
     <!-- =============== HERO =============== -->
     <section class="hero" id="inicio">
       <div class="hero-bg" role="img" aria-label="El Honda Civic #35 de GripMasters en plena curva en circuito"></div>
-      <div class="hero-num" id="heroNum" aria-hidden="true">35</div>
-      <div class="hero-speed" id="heroSpeed" aria-hidden="true"></div>
+      <div class="hero-num" aria-hidden="true">35</div>
       <div class="wrap hero-content">
         <div class="kicker">GripMasters Motorsport · Temporada 2027</div>
-        <h1 class="h-xl">El coche <span class="red">más barato</span> de la parrilla.</h1>
+        <h1 class="h-xl">El coche <span class="red">más barato</span> de la parrilla</h1>
         <p class="lead">Un Honda Civic con 450.000&nbsp;km, un grupo de amigos y un objetivo: terminar unas 24&nbsp;horas. Buscamos marcas que quieran contar esta historia con nosotros.</p>
         <div class="hero-actions">
           <a class="btn" href="#espacios">Patrocina el #35 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -522,9 +514,9 @@
     <div class="stats">
       <div class="wrap stats-grid">
         <div class="stat reveal"><b>2º</b><span>Subcampeones del Campeonato de Cataluña 2026</span></div>
-        <div class="stat reveal d1"><b data-count="450000">450.000</b><span>kilómetros en el cuentakilómetros del #35</span></div>
+        <div class="stat reveal d1"><b data-count="450000">450.000</b><span>kilómetros acumulados por el #35</span></div>
         <div class="stat reveal d2"><b>5</b><span>pruebas en 2027: cinco fines de semana de visibilidad</span></div>
-        <div class="stat reveal d3"><b>24h</b><span>el objetivo final del proyecto</span></div>
+        <div class="stat reveal d3"><b>24&nbsp;h</b><span>el objetivo final del proyecto</span></div>
       </div>
     </div>
 
@@ -533,9 +525,9 @@
       <div class="wrap story">
         <div class="story-copy reveal">
           <div class="kicker">01 · La historia</div>
-          <h2 class="h-lg">Pasión de verdad.<br><span class="red">Presupuesto</span> mínimo.</h2>
+          <h2 class="h-lg">Pasión de verdad,<br><span class="red">presupuesto</span> mínimo</h2>
           <p><strong>GripMasters nace de una convicción:</strong> los coches, la competición y las ganas de disfrutar del motorsport deberían estar al alcance de todos los bolsillos.</p>
-          <p>Somos un grupo de amigos que ha convertido esa pasión en un equipo de resistencia. Preparamos el coche con nuestras manos, compartimos paddock con equipos de mucho más presupuesto y aprendemos carrera tras carrera.</p>
+          <p>Somos un grupo de amigos que ha convertido esa pasión en un equipo de resistencia. Preparamos el coche con nuestras manos, compartimos paddock con equipos con mucho más presupuesto y aprendemos carrera tras carrera.</p>
           <p>Y funciona: en 2026 acabamos <strong>subcampeones de Cataluña</strong>.</p>
           <p class="quote">No somos el coche más rápido. Somos el que todo el mundo recuerda.</p>
         </div>
@@ -555,7 +547,7 @@
         <div class="sec-head">
           <div class="reveal">
             <div class="kicker">02 · Para tu marca</div>
-            <h2 class="h-lg">Por qué ir<br>con nosotros.</h2>
+            <h2 class="h-lg">Por qué ir<br>con nosotros</h2>
           </div>
           <p class="reveal d1">Patrocinar a GripMasters no es comprar una pegatina: es asociar tu marca a una historia de esfuerzo, ingenio y superación que la gente quiere seguir.</p>
         </div>
@@ -564,7 +556,7 @@
             <div class="why-n">01</div>
             <svg class="why-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M8 40V18l16-10 16 10v22"/><path d="M18 40V28h12v12"/><path d="M4 40h40"/></svg>
             <h3>Una historia que se cuenta sola</h3>
-            <p>El underdog con un Civic de 450.000&nbsp;km rumbo a unas 24&nbsp;horas. Un relato cercano, auténtico y fácil de recordar.</p>
+            <p>El pequeño contra los grandes: un Civic de 450.000&nbsp;km rumbo a unas 24&nbsp;horas. Un relato cercano, auténtico y fácil de recordar.</p>
           </article>
           <article class="why reveal d1">
             <div class="why-n">02</div>
@@ -576,12 +568,12 @@
             <div class="why-n">03</div>
             <svg class="why-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="4" y="10" width="40" height="28" rx="3"/><path d="M20 18l10 6-10 6z"/></svg>
             <h3>Contenido todo el año</h3>
-            <p>On-boards, preparación del coche y el día a día del equipo en YouTube e Instagram. Tu marca vive más allá del fin de semana.</p>
+            <p>Vídeos a bordo, preparación del coche y el día a día del equipo en YouTube e Instagram. Tu marca vive más allá del fin de semana.</p>
           </article>
           <article class="why reveal d3">
             <div class="why-n">04</div>
             <svg class="why-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M28 6l-4 14h14L20 42l4-16H10z"/></svg>
-            <h3>Tu producto, a prueba real</h3>
+            <h3>Tu producto, puesto a prueba</h3>
             <p>Probamos componentes y equipamiento en condiciones de resistencia y lo contamos con honestidad. El mejor banco de pruebas.</p>
           </article>
         </div>
@@ -594,9 +586,9 @@
         <div class="sec-head">
           <div class="reveal">
             <div class="kicker">03 · Tu marca en el #35</div>
-            <h2 class="h-lg">Elige tu sitio<br>en el coche.</h2>
+            <h2 class="h-lg">Elige tu sitio<br>en el coche</h2>
           </div>
-          <p class="reveal d1">Pulsa sobre los puntos del coche para ver cada espacio, su nivel de exposición y para quién encaja mejor.</p>
+          <p class="reveal d1">Pulsa sobre los puntos del coche para ver cada espacio, su nivel de exposición y con qué marcas encaja mejor.</p>
         </div>
 
         <div class="livery reveal">
@@ -632,9 +624,9 @@
         <div class="sec-head">
           <div class="reveal">
             <div class="kicker">04 · Formatos</div>
-            <h2 class="h-lg">Tres maneras<br>de subirte.</h2>
+            <h2 class="h-lg">Tres maneras<br>de subirte</h2>
           </div>
-          <p class="reveal d1">Aportación económica, material o servicios. Cada colaboración se diseña a medida para que tenga sentido para ambas partes.</p>
+          <p class="reveal d1">Aportación económica, en material o en servicios. Cada colaboración se diseña a medida para que tenga sentido para ambas partes.</p>
         </div>
         <div class="tiers">
           <article class="tier-card reveal">
@@ -643,7 +635,7 @@
             <p class="for">Para marcas de recambios, componentes, equipamiento o servicios.</p>
             <ul>
               <li>Logo en aleta delantera o ventanillas</li>
-              <li>Tu producto probado en carrera real</li>
+              <li>Tu producto probado en carreras reales</li>
               <li>Contenido técnico en redes sociales</li>
               <li>Presencia en la web del equipo</li>
             </ul>
@@ -669,7 +661,7 @@
               <li>Laterales completos del #35</li>
               <li>Tu marca en el nombre del equipo</li>
               <li>Presencia en todo el contenido de la temporada</li>
-              <li>Experiencias en circuito para tu equipo o clientes</li>
+              <li>Experiencias en circuito para tu equipo o tus clientes</li>
             </ul>
             <a class="btn dark" href="#contacto" data-tier="Main partner">Me interesa</a>
           </article>
@@ -689,21 +681,21 @@
           <div class="reveal">
             <div class="kicker">05 · El coche</div>
             <h2 class="h-lg" style="margin-top:18px">Honda Civic<br><span class="red">EK3</span> · #35</h2>
-            <p class="lead" style="margin-top:22px">Un humilde Civic preparado con el menor presupuesto posible y mucho ingenio. Fiable, honesto y con más kilómetros que nadie en la parrilla.</p>
+            <p class="lead" style="margin-top:22px">Un humilde Civic preparado con el menor presupuesto posible y mucho ingenio. Fiable, honesto y con más kilómetros que casi nadie en la parrilla.</p>
             <div class="car-specs">
               <div class="spec"><small>Potencia</small><b>114<sup>CV</sup></b></div>
               <div class="spec"><small>Peso</small><b>1020<sup>kg</sup></b></div>
               <div class="spec"><small>Motor</small><b>D15Z6</b></div>
-              <div class="spec"><small>Kilometraje</small><b>450K<sup>km</sup></b></div>
+              <div class="spec"><small>Kilometraje</small><b>450.000<sup>km</sup></b></div>
             </div>
             <div class="mods-title">Preparación</div>
             <ul class="mods">
-              <li>Arco 6 puntos AST</li>
+              <li>Arco de 6 puntos AST</li>
               <li>Asientos GT2i FIA</li>
-              <li>Arneses 6 puntos GT2i</li>
+              <li>Arneses de 6 puntos GT2i</li>
               <li>Volante GT2i</li>
               <li>Suspensiones MaXpeedingRods</li>
-              <li>Frenos 282 mm</li>
+              <li>Frenos de 282 mm</li>
               <li>Latiguillos metálicos</li>
               <li>Llantas Speedline 2104</li>
               <li>Colectores AliExpress</li>
@@ -728,7 +720,7 @@
         <div class="sec-head">
           <div class="reveal">
             <div class="kicker">06 · Temporada 2027</div>
-            <h2 class="h-lg">Rumbo a las<br><span class="red">24 horas.</span></h2>
+            <h2 class="h-lg">Rumbo a las<br><span class="red">24 horas</span></h2>
           </div>
           <p class="reveal d1">Toda esta aventura tiene un único objetivo: correr unas 24&nbsp;horas con el coche más barato de la parrilla. Cada carrera de 2027 es un paso hacia esa meta.</p>
         </div>
@@ -774,11 +766,11 @@
             </svg>
           </div>
           <ol class="races" id="races">
-            <li class="race" data-date="2027-02-06" data-x="542.5" data-y="299.9" data-lp="tl"><span class="r-n">Prueba 01</span><span class="r-s"></span><span class="r-d">06</span><span class="r-m">Febrero</span><span class="r-t">Alcarràs</span></li>
-            <li class="race" data-date="2027-04-03" data-x="814.2" data-y="299.3" data-lp="br"><span class="r-n">Prueba 02</span><span class="r-s"></span><span class="r-d">03</span><span class="r-m">Abril</span><span class="r-t">Montmeló*</span></li>
-            <li class="race" data-date="2027-05-29" data-x="727.0" data-y="295.5" data-lp="tl"><span class="r-n">Prueba 03</span><span class="r-s"></span><span class="r-d">29</span><span class="r-m">Mayo</span><span class="r-t">Castellolí</span></li>
-            <li class="race" data-date="2027-09-04" data-x="591.6" data-y="433.6" data-lp="r"><span class="r-n">Prueba 04</span><span class="r-s"></span><span class="r-d">04</span><span class="r-m">Septiembre</span><span class="r-t">Calafat*</span></li>
-            <li class="race" data-date="2027-10-30" data-x="121.6" data-y="90.6" data-lp="r"><span class="r-n">Prueba 05</span><span class="r-s"></span><span class="r-d">30</span><span class="r-m">Octubre</span><span class="r-t">Navarra</span></li>
+            <li class="race" data-date="2027-02-06" data-x="542.5" data-y="299.9" data-lp="tl"><span class="r-n">Prueba 01</span><span class="r-s"></span><span class="r-d">06</span><span class="r-m">febrero</span><span class="r-t">Alcarràs</span></li>
+            <li class="race" data-date="2027-04-03" data-x="814.2" data-y="299.3" data-lp="br"><span class="r-n">Prueba 02</span><span class="r-s"></span><span class="r-d">03</span><span class="r-m">abril</span><span class="r-t">Montmeló*</span></li>
+            <li class="race" data-date="2027-05-29" data-x="727.0" data-y="295.5" data-lp="tl"><span class="r-n">Prueba 03</span><span class="r-s"></span><span class="r-d">29</span><span class="r-m">mayo</span><span class="r-t">Castellolí</span></li>
+            <li class="race" data-date="2027-09-04" data-x="591.6" data-y="433.6" data-lp="r"><span class="r-n">Prueba 04</span><span class="r-s"></span><span class="r-d">04</span><span class="r-m">septiembre</span><span class="r-t">Calafat*</span></li>
+            <li class="race" data-date="2027-10-30" data-x="121.6" data-y="90.6" data-lp="r"><span class="r-n">Prueba 05</span><span class="r-s"></span><span class="r-d">30</span><span class="r-m">octubre</span><span class="r-t">Navarra</span></li>
           </ol>
           <p class="cal-foot">* Fechas y circuitos sujetos a confirmación definitiva por la organización (ADCC).</p>
         </div>
@@ -791,9 +783,9 @@
         <div class="sec-head">
           <div class="reveal">
             <div class="kicker">07 · Ya están a bordo</div>
-            <h2 class="h-lg">Marcas que ya<br>corren con nosotros.</h2>
+            <h2 class="h-lg">Marcas que ya<br>corren con nosotros</h2>
           </div>
-          <p class="reveal d1">Gracias a ellas el #35 sale a pista cada fin de semana. Hay sitio para una más.</p>
+          <p class="reveal d1">Gracias a ellas, el #35 sale a pista en cada carrera. Hay sitio para una más.</p>
         </div>
         <div class="partners reveal">
           <a class="partner plate" href="https://www.gt2i.es/es/" target="_blank" rel="noopener" aria-label="Visitar GT2i">
@@ -821,12 +813,12 @@
       <div class="wrap contact-grid">
         <div class="reveal">
           <div class="kicker">08 · Hablemos</div>
-          <h2 class="h-xl">Tu logo<br>aquí.</h2>
+          <h2 class="h-xl">Tu logo<br>aquí</h2>
           <p class="lead">Cuéntanos qué buscas y te preparamos una propuesta a medida. Respondemos personalmente a cada mensaje.</p>
           <div class="socials">
             <a class="social" href="mailto:gripmasters.sff@gmail.com" id="mailLink">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
-              <span>gripmasters.sff@gmail.com</span><small>Email</small>
+              <span>gripmasters.sff@gmail.com</span><small>Correo</small>
             </a>
             <a class="social" href="https://www.instagram.com/gripmasters_sff/" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>
@@ -873,7 +865,7 @@
         <a href="#temporada">Temporada</a>
         <a href="#contacto">Contacto</a>
       </nav>
-      <div>© <span id="year"></span> GripMasters · Motorsport lowcost real</div>
+      <div>© <span id="year"></span> GripMasters · Motorsport low cost real</div>
     </div>
   </footer>
 
@@ -960,11 +952,11 @@
       { name:"Capó", tier:"Premium", lvl:5, x:67, y:45,
         text:"Protagonista en las fotos frontales, en la parrilla de salida y en las cámaras de los rivales que nos siguen." },
       { name:"Parasol", tier:"Destacado", lvl:4, x:53, y:36.5,
-        text:"Franja superior del parabrisas: la primera lectura en cualquier imagen frontal y en el on-board." },
+        text:"Franja superior del parabrisas: la primera lectura en cualquier imagen frontal y en las cámaras a bordo." },
       { name:"Aleta delantera", tier:"Estándar", lvl:3, x:59, y:59,
-        text:"Ideal para partners técnicos. Visible en planos laterales y tres cuartos. Hoy la luce GT2i." },
+        text:"Ideal para partners técnicos. Visible en planos laterales y de tres cuartos. Hoy la luce GT2i." },
       { name:"Ventanillas laterales", tier:"Estándar", lvl:2, x:32, y:41,
-        text:"Junto a los nombres de los pilotos. Muy presente en fotos de paddock y de cerca." },
+        text:"Junto a los nombres de los pilotos. Muy presente en las fotos de paddock y en los primeros planos." },
       { name:"Paragolpes delantero", tier:"Estándar", lvl:3, x:76, y:63,
         text:"Encima de la matrícula y bajo la parrilla: aparece en todas las fotos frontales del coche." }
     ];
@@ -1079,57 +1071,6 @@
     flagDone.addEventListener("click", e => { if (e.target === flagDone) closeFlag(); });
     document.addEventListener("keydown", e => { if (e.key === "Escape" && !flagDone.hidden) closeFlag(); });
 
-    /* ---- el 35 que vibra y se llena de rojo ---- */
-    const hero = document.getElementById("inicio"), heroNum = document.getElementById("heroNum");
-    let hot = false, revT = 0;
-    const checkHot = e => {
-      const r = heroNum.getBoundingClientRect();
-      const inside = e.clientX >= r.left + r.width * .08 && e.clientX <= r.right && e.clientY >= r.top + r.height * .1 && e.clientY <= r.bottom - r.height * .05;
-      if (inside === hot) return;
-      hot = inside; heroNum.classList.toggle("hot", hot);
-      if (hot && !reduce) { heroNum.classList.add("rev"); clearTimeout(revT); revT = setTimeout(() => heroNum.classList.remove("rev"), 650); }
-    };
-    hero.addEventListener("pointermove", checkHot);
-    hero.addEventListener("pointerdown", checkHot);
-    hero.addEventListener("pointerleave", () => { hot = false; heroNum.classList.remove("hot"); });
-
-    /* ---- líneas de velocidad en la portada ---- */
-    if (!reduce) {
-      const box = document.getElementById("heroSpeed");
-      const N = window.innerWidth < 600 ? 12 : 22;
-      const lines = [];
-      const rnd = (a, b) => a + Math.random() * (b - a);
-      const reset = (l, start) => {
-        const W = box.clientWidth;
-        l.w = rnd(80, 340); l.v = rnd(260, 720); l.y = rnd(22, 92);
-        l.x = start ? rnd(-l.w, W) : W + rnd(0, 300);
-        l.el.style.top = l.y + "%"; l.el.style.width = l.w + "px"; l.el.style.opacity = rnd(.22, .6).toFixed(2);
-      };
-      for (let k = 0; k < N; k++) {
-        const el = document.createElement("i"); if (k % 6 === 0) el.className = "r";
-        box.appendChild(el); const l = { el }; reset(l, true); lines.push(l);
-      }
-      let last = performance.now(), lastY = window.scrollY, boost = 0, running = false, raf = 0;
-      const frame = t => {
-        const dt = Math.min(.05, (t - last) / 1000); last = t;
-        const y = window.scrollY, vel = Math.abs(y - lastY) / Math.max(dt, .001); lastY = y;
-        boost += (Math.min(vel / 600, 4) - boost) * .12;
-        const prog = Math.min(1, y / Math.max(1, hero.offsetHeight));
-        const f = 1 + prog * 3 + boost;
-        const stretch = 1 + (f - 1) * .45;
-        lines.forEach(l => {
-          l.x -= l.v * f * dt;
-          if (l.x < -l.w * stretch) reset(l, false);
-          l.el.style.transform = "translate3d(" + l.x.toFixed(1) + "px,0,0) scaleX(" + stretch.toFixed(2) + ")";
-        });
-        if (running) raf = requestAnimationFrame(frame);
-      };
-      new IntersectionObserver(([en]) => {
-        if (en.isIntersecting && !running) { running = true; last = performance.now(); raf = requestAnimationFrame(frame); }
-        else if (!en.isIntersecting) { running = false; cancelAnimationFrame(raf); }
-      }).observe(hero);
-    }
-
     /* ---- mapa de la temporada ---- */
     (() => {
       const NS = "http://www.w3.org/2000/svg";
@@ -1149,7 +1090,7 @@
       const mkEls = races.map((r, k) => {
         const g = document.createElementNS(NS, "g"); g.setAttribute("class", "mk" + (r.classList.contains("next") ? " next" : "") + (r.classList.contains("past") ? " past" : ""));
         const [ox, oy, anchor] = off[r.dataset.lp] || off.r;
-        const name = r.querySelector(".r-t").textContent.replace("*", ""), when = r.querySelector(".r-d").textContent + " " + r.querySelector(".r-m").textContent;
+        const name = r.querySelector(".r-t").textContent.replace("*", ""), when = parseInt(r.querySelector(".r-d").textContent, 10) + " de " + r.querySelector(".r-m").textContent;
         g.innerHTML = '<circle class="ring" cx="' + P[k].x + '" cy="' + P[k].y + '" r="12"/>' +
           '<circle class="dot" cx="' + P[k].x + '" cy="' + P[k].y + '" r="12"/>' +
           '<text class="num" x="' + P[k].x + '" y="' + P[k].y + '">' + (k + 1) + '</text>' +
