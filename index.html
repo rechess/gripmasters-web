@@ -272,12 +272,6 @@
     .field input:focus, .field textarea:focus { outline:none; border-color:var(--red); }
     .field textarea { min-height:110px; resize:vertical; }
     fieldset.field { border:0; margin:0 0 18px; padding:0; }
-    .pills { display:flex; flex-wrap:wrap; gap:8px; }
-    .pills label { margin:0; cursor:pointer; }
-    .pills input { position:absolute; opacity:0; pointer-events:none; }
-    .pills span { display:inline-block; padding:9px 14px; border:1px solid var(--line); font-family:var(--body); font-size:.86rem; letter-spacing:0; text-transform:none; color:#ccc; transition:all .2s; }
-    .pills input:checked + span { background:var(--red); border-color:var(--red); color:#fff; }
-    .pills input:focus-visible + span { outline:2px solid var(--red); outline-offset:2px; }
     .form .btn { width:100%; justify-content:center; margin-top:8px; }
     .form-note { margin:14px 0 0; font-size:.78rem; color:#7d8085; text-align:center; }
 
@@ -655,8 +649,8 @@
       <div class="wrap contact-grid">
         <div class="reveal">
           <div class="kicker">06 · Hablemos</div>
-          <h2 class="h-xl">Tu logo<br>aquí</h2>
-          <p class="lead">Cuéntanos qué buscas y te preparamos una propuesta a medida. Respondemos personalmente a cada mensaje.</p>
+          <h2 class="h-xl">Tu logo<br>en el Civic</h2>
+          <p class="lead">Creemos en las relaciones auténticas y en construir proyectos junto a personas y marcas que comparten nuestra pasión por el motorsport.</p>
           <div class="socials">
             <a class="social" href="mailto:gripmasters.sff@gmail.com" id="mailLink">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
@@ -674,21 +668,12 @@
         </div>
 
         <form class="form reveal d2" id="sponsorForm" novalidate>
-          <h3>Solicita tu propuesta</h3>
+          <h3>Escuchamos tu propuesta</h3>
           <p>Se abrirá tu aplicación de correo con el mensaje listo para enviar.</p>
           <div class="field-row">
             <div class="field"><label for="fName">Nombre</label><input id="fName" name="name" autocomplete="name" required></div>
             <div class="field"><label for="fCompany">Empresa / marca</label><input id="fCompany" name="company" autocomplete="organization"></div>
           </div>
-          <fieldset class="field">
-            <legend>Me interesa</legend>
-            <div class="pills" id="tierPills">
-              <label><input type="radio" name="tier" value="Partner técnico"><span>Partner técnico</span></label>
-              <label><input type="radio" name="tier" value="Partner oficial"><span>Partner oficial</span></label>
-              <label><input type="radio" name="tier" value="Main partner"><span>Main partner</span></label>
-              <label><input type="radio" name="tier" value="Otra propuesta" checked><span>Otra propuesta</span></label>
-            </div>
-          </fieldset>
           <div class="field"><label for="fMsg">Mensaje</label><textarea id="fMsg" name="message" placeholder="Cuéntanos un poco sobre tu marca y qué te gustaría conseguir."></textarea></div>
           <button class="btn" type="submit">Enviar propuesta <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
           <p class="form-note">O escríbenos directamente a gripmasters.sff@gmail.com</p>
@@ -792,10 +777,9 @@
       const name = f.name.value.trim();
       if (!name) { f.name.focus(); f.name.style.borderColor = "var(--red)"; return; }
       const company = f.company.value.trim();
-      const tier = (f.querySelector('input[name="tier"]:checked') || {}).value || "Otra propuesta";
-      const subject = "Patrocinio GripMasters · " + tier + (company ? " · " + company : "");
+      const subject = "Patrocinio GripMasters" + (company ? " · " + company : "");
       const body = "Hola, equipo GripMasters:\n\n" + (f.message.value.trim() || "Me gustaría recibir más información sobre cómo colaborar con vosotros.") +
-        "\n\n—\nNombre: " + name + (company ? "\nEmpresa: " + company : "") + "\nFormato de interés: " + tier;
+        "\n\n—\nNombre: " + name + (company ? "\nEmpresa: " + company : "");
       const href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
       openFlag();
       setTimeout(() => { window.location.href = href; }, 900);
