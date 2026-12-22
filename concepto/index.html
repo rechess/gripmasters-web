@@ -69,6 +69,12 @@
     .mode::before { content:""; position:absolute; top:3px; bottom:3px; left:3px; width:calc(50% - 3px); background:var(--acc); transition:transform .35s cubic-bezier(.7,0,.2,1); }
     body.taller .mode::before { transform:translateX(100%); }
     .mode span:first-child { color:#fff; } body.taller .mode span:first-child { color:inherit; } body.taller .mode span:last-child { color:var(--red); }
+    .lang-switch { display:inline-flex; align-items:center; gap:8px; height:40px; padding:0 12px; background:transparent; border:1px solid var(--line); color:var(--dim); font:500 .78rem/1 var(--display); letter-spacing:.14em; cursor:default; }
+    .lang-switch .lang-opt.active { color:var(--fg); }
+    .lang-track { position:relative; width:26px; height:12px; border:1px solid var(--line); transform:skewX(-20deg); }
+    .lang-track::after { content:""; position:absolute; top:2px; right:2px; width:8px; height:6px; background:var(--acc); }
+    .mode-row { margin-top:22px; display:flex; flex-wrap:wrap; align-items:center; gap:12px 16px; font-size:.9rem; color:var(--dim); }
+    .mode-row .mode { font-size:.86rem; } .mode-row .mode span { padding:10px 16px; }
     .snd { width:40px; height:40px; display:grid; place-items:center; border:1px solid var(--line); background:none; cursor:pointer; }
     .snd svg { width:20px; height:20px; }
     .snd[aria-pressed="true"] { background:var(--acc); color:var(--bg); border-color:var(--acc); }
@@ -511,7 +517,9 @@
       <a href="#contacto">Contacto</a>
     </nav>
     <div class="top-r">
-      <button class="mode" id="mode" type="button" aria-pressed="false" aria-label="Cambiar entre modo pista y modo taller"><span><i class="lg">En </i>pista</span><span><i class="lg">En el </i>taller</span></button>
+      <button type="button" class="lang-switch" aria-label="Selector de idioma EN/ES (próximamente)" title="EN/ES — próximamente" aria-disabled="true">
+        <span class="lang-opt">EN</span><span class="lang-track" aria-hidden="true"></span><span class="lang-opt active">ES</span>
+      </button>
       <button class="snd" id="snd" type="button" aria-pressed="false" aria-label="Sonido de motor (apagado)" title="Sonido de motor">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>
       </button>
@@ -602,8 +610,8 @@
         <div class="rv">
           <div class="kicker"><span class="t-pista">Modo pista</span><span class="t-taller">Modo taller</span></div>
           <h2 class="h-lg"><span class="t-pista">Lo que se ve el domingo</span><span class="t-taller">Lo que no sale en la tele</span></h2>
-          <p><span class="t-pista">Cinco carreras al año, parrilla llena y coches con mucho más presupuesto. El #35 está ahí, en cada foto de curva.</span><span class="t-taller">Horas de garaje, piezas de segunda mano y amigos con las manos negras. La historia de verdad empieza aquí. Pulsa «En pista» arriba para volver.</span></p>
-          <p class="t-pista" style="font-size:.9rem">Prueba el interruptor <b>En el taller</b> de arriba: toda la web cambia de lado.</p>
+          <p><span class="t-pista">Cinco carreras al año, parrilla llena y coches con mucho más presupuesto. El #35 está ahí, en cada foto de curva.</span><span class="t-taller">Horas de garaje, piezas de segunda mano y amigos con las manos negras. La historia de verdad empieza aquí. Pulsa «En pista» para volver.</span></p>
+          <div class="mode-row"><button class="mode" id="mode" type="button" aria-pressed="false" aria-label="Cambiar entre modo pista y modo taller"><span><i class="lg">En </i>pista</span><span><i class="lg">En el </i>taller</span></button><span>Cambia de lado: toda la web se da la vuelta.</span></div>
         </div>
       </div>
     </section>
