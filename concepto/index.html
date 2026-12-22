@@ -26,6 +26,7 @@
     html { scroll-behavior:smooth; }
     body { margin:0; background:var(--bg); color:var(--fg); font:400 17px/1.6 var(--body); -webkit-font-smoothing:antialiased; overflow-x:hidden; transition:background .5s, color .5s; }
     img { display:block; max-width:100%; }
+    main { overflow-x:clip; }
     a { color:inherit; }
     button { font:inherit; color:inherit; }
     ::selection { background:var(--red); color:#fff; }
@@ -264,8 +265,8 @@
 
     /* Lupa: el cursor deja ver «el otro lado» de la foto */
     .postal-img { overflow:visible; }
-    .postal-img .lens { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; clip-path:circle(var(--lr, 0px) at var(--lx, 50%) var(--ly, 50%)); transition:clip-path .35s cubic-bezier(.3,1.3,.5,1); pointer-events:none; }
-    .postal-img.lensing .lens { transition:none; }
+    .postal-img .lensbox { clip-path:circle(var(--lr, 0px) at var(--lx, 50%) var(--ly, 50%)); transition:clip-path .35s cubic-bezier(.3,1.3,.5,1); pointer-events:none; }
+    .postal-img.lensing .lensbox { transition:none; }
     .lens-hint { position:absolute; right:12px; bottom:12px; z-index:3; font:500 .72rem/1 var(--display); letter-spacing:.18em; text-transform:uppercase; color:#fff; background:rgba(0,0,0,.6); padding:7px 10px; }
 
     /* Razones: filas con foto que sigue al cursor */
@@ -363,6 +364,39 @@
     .f-logos img.gt { background:#fff; padding:3px 6px; height:28px; }
     body.taller .f-logos img:not(.gt) { filter:brightness(0); }
 
+    /* Bandas de texto que se mueven con el scroll */
+    .band { overflow:hidden; padding:0; background:var(--acc); color:var(--bg); transform:rotate(-2deg); margin:30px -2vw; border-block:2px solid var(--bg); }
+    .band.rev { transform:rotate(1.5deg); background:var(--bg); color:var(--fg); border-color:var(--acc); }
+    .band-t { display:flex; width:max-content; white-space:nowrap; font:700 clamp(3rem, 9vw, 8rem)/1 var(--display); text-transform:uppercase; padding:.12em 0; will-change:transform; }
+    .band-t span { padding-right:.5em; }
+    .band-t span:nth-child(2n) { color:transparent; -webkit-text-stroke:2px currentColor; }
+    .band.rev .band-t span:nth-child(2n) { -webkit-text-stroke-color:var(--acc); }
+    body:not(.taller) .band:not(.rev) .band-t span:nth-child(2n) { -webkit-text-stroke-color:var(--ink); }
+    /* Fotos con parallax dentro de su marco */
+    .pw { position:absolute; inset:0; overflow:hidden; }
+    .pw img { position:absolute; left:0; top:-9%; width:100%; height:118%; object-fit:cover; will-change:transform; }
+    .manif-img .pw img, .postal-img .pw img { transform:translateY(calc(var(--py, 0) * 1px)); }
+    /* Títulos: las palabras suben desde una máscara al llegar */
+    .js .h-lg .wm { display:inline-block; overflow:hidden; vertical-align:top; padding-bottom:.06em; margin-bottom:-.06em; }
+    .js .h-lg .wi { display:inline-block; transform:translateY(108%); transition:transform .9s cubic-bezier(.2,.85,.2,1); transition-delay:calc(var(--i) * 70ms); }
+    .js .in .h-lg .wi, .js .h-lg.in .wi { transform:none; }
+    /* Galería fijada: el scroll vertical la mueve en horizontal */
+    #galeria { padding-bottom:60px; }
+    #galeria.pin { padding:0; }
+    #galeria.pin .gal-stick { position:sticky; top:0; height:100svh; display:flex; flex-direction:column; justify-content:center; gap:26px; overflow:hidden; }
+    #galeria.pin .strip { overflow:visible; scroll-snap-type:none; cursor:default; will-change:transform; padding-bottom:0; }
+    #galeria.pin .strip-btns { display:none; }
+    .gal-prog { height:2px; background:var(--line); margin-top:4px; }
+    .gal-prog i { display:block; height:100%; background:var(--acc); transform-origin:left; transform:scaleX(var(--gp, 0)); }
+    #galeria:not(.pin) .gal-prog { display:none; }
+    /* Odómetro: los metros que llevas recorridos por la web */
+    .odo { position:fixed; left:18px; bottom:18px; z-index:65; display:flex; flex-direction:column; gap:4px; padding:10px 14px; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(8px); border:1px solid var(--line); opacity:0; transform:translateY(10px); transition:opacity .3s, transform .3s; pointer-events:none; }
+    .odo.on { opacity:1; transform:none; }
+    .odo small { font:500 .6rem/1 var(--display); letter-spacing:.26em; text-transform:uppercase; color:var(--dim); }
+    .odo b { font:600 1.15rem/1 var(--mono); font-variant-numeric:tabular-nums; letter-spacing:.02em; }
+    .odo b em { font-style:normal; color:var(--acc); }
+    .hero .hero-grid > div:first-child { will-change:transform; }
+
     /* Cursor con el 35 */
     .cur { position:fixed; left:0; top:0; z-index:200; width:34px; height:34px; margin:-17px 0 0 -17px; border-radius:50%; background:var(--red); color:#fff; display:grid; place-items:center;
       font:700 .78rem/1 var(--display); pointer-events:none; opacity:0; transition:opacity .2s, width .2s, height .2s, margin .2s, background .2s; mix-blend-mode:normal; }
@@ -371,15 +405,33 @@
     body.taller .cur { background:var(--ink); }
     @media (hover:hover) and (pointer:fine) { body.has-cur, body.has-cur a, body.has-cur button, body.has-cur .spin, body.has-cur .stk, body.has-cur label { cursor:none; } }
 
-    /* Arranque: el logo se revela y la línea roja avanza con la carga real. Solo la primera visita. */
-    .boot { position:fixed; inset:0; z-index:300; background:var(--ink); display:grid; place-items:center; transition:transform .7s cubic-bezier(.7,0,.2,1); }
-    .boot::after { content:""; position:absolute; left:0; right:0; bottom:0; height:4px; background:var(--red); }
-    .boot.out { transform:translateY(-101%); }
-    .boot-in { width:min(340px, 64vw); }
-    .boot-in img { width:100%; height:auto; clip-path:inset(0 100% 0 0); animation:logoIn .8s .1s cubic-bezier(.6,0,.2,1) forwards; }
-    .boot-bar { margin-top:22px; height:2px; background:rgba(244,242,238,.12); overflow:hidden; }
-    .boot-bar i { display:block; height:100%; background:var(--red); transform:scaleX(0); transform-origin:left; transition:transform .35s ease-out; }
-    @keyframes logoIn { to { clip-path:inset(0 0 0 0); } }
+    /* Arranque: el logo se monta por piezas, el semáforo se enciende con la carga y, al apagarse, la pantalla se parte en diagonal */
+    .boot { position:fixed; inset:0; z-index:300; pointer-events:none; }
+    .boot.live { pointer-events:auto; }
+    .bp { position:absolute; inset:0; background:var(--ink); transition:transform .9s cubic-bezier(.75,0,.2,1); }
+    .bp.a { clip-path:polygon(0 0, 100% 0, 100% 39%, 0 63%); }
+    .bp.b { clip-path:polygon(0 62%, 100% 38%, 100% 100%, 0 100%); }
+    .cutline { position:absolute; left:-10%; right:-10%; top:calc(50% - 2px); height:4px; background:var(--red); transform:rotate(var(--cut, -9deg)) scaleX(0); transform-origin:left center; transition:transform .22s cubic-bezier(.7,0,.3,1), opacity .3s .25s; }
+    .boot.cut .cutline { transform:rotate(var(--cut, -9deg)) scaleX(1); }
+    .boot.out .cutline { opacity:0; }
+    .boot.out .bp.a { transform:translate(-6%, -100%); }
+    .boot.out .bp.b { transform:translate(6%, 100%); }
+    .boot-in { position:absolute; left:50%; top:50%; width:min(440px, 74vw); transform:translate(-50%, -54%); transition:opacity .35s, transform .9s cubic-bezier(.75,0,.2,1); }
+    .boot.out .boot-in { opacity:0; transform:translate(-50%, -54%) scale(1.25); }
+    .logo-p { position:relative; aspect-ratio:880/316; }
+    .logo-p img { position:absolute; inset:0; width:100%; height:100%; }
+    .lp-grip { clip-path:inset(0 67.8% 31% 0); transform:translateX(-60px); opacity:0; animation:lpGrip .6s .15s cubic-bezier(.2,.9,.2,1) forwards; }
+    .lp-box { clip-path:inset(0 100% 31% 32.2%); animation:lpBox .55s .5s cubic-bezier(.7,0,.2,1) forwards; }
+    .lp-bot { clip-path:inset(80% 50% 0 50%); animation:lpBot .6s .95s cubic-bezier(.6,0,.2,1) forwards; }
+    .lp-flash { position:absolute; left:32.2%; top:0; height:69%; width:0; background:var(--red); animation:lpFlash .9s .42s cubic-bezier(.7,0,.2,1) forwards; }
+    @keyframes lpGrip { to { transform:none; opacity:1; } }
+    @keyframes lpBox { to { clip-path:inset(0 0 31% 32.2%); } }
+    @keyframes lpBot { to { clip-path:inset(80% 0 0 0); } }
+    @keyframes lpFlash { 0% { width:0; left:32.2%; } 45% { width:67.8%; left:32.2%; } 100% { width:0; left:100%; } }
+    .lights { display:flex; justify-content:center; gap:14px; margin-top:34px; }
+    .lights i { width:22px; height:22px; border-radius:50%; background:#1d1d20; box-shadow:inset 0 0 0 2px #2a2a2e; transition:background .12s, box-shadow .12s; }
+    .lights i.on { background:var(--red); box-shadow:0 0 18px 2px rgba(208,20,44,.7), inset 0 0 0 2px #ff4a5d; }
+    .boot-msg { margin-top:16px; text-align:center; font:500 .74rem/1 var(--display); letter-spacing:.34em; text-transform:uppercase; color:rgba(244,242,238,.45); min-height:1em; }
 
     /* Bandera a cuadros entre secciones */
     .flagwipe { position:fixed; inset:0; z-index:250; pointer-events:none; transform:translateX(-105%);
@@ -417,7 +469,7 @@
       .t-board { grid-template-columns:1fr 1fr; } .f2 { grid-template-columns:1fr; } .num { padding:24px 14px 20px; } .nextrace b, .nextrace span { font-size:1.2rem; }
       .t-cell:nth-child(3n) { border-right:1px solid var(--line); } .t-cell:nth-child(2n) { border-right:0; }
       .t-gauge { grid-column:span 2; grid-template-columns:1fr; justify-items:center; }
-      .proto { font-size:.7rem; gap:8px; } .proto .long { display:none; }
+      .proto { font-size:.7rem; gap:8px; } .proto .long { display:none; } .odo { display:none; }
       .spin .tape { right:6px; }
       .receipt { font-size:.74rem; padding:22px 18px 26px; }
     }
@@ -426,13 +478,23 @@
       .f-run { height:auto; } .f-stick { position:relative; height:auto; overflow:visible; padding:60px 0; }
       .f-clip { position:relative; bottom:auto; overflow:visible; } .receipt { position:relative; top:0; left:0; margin:0 auto; transform:none; }
       .f-mouth { display:none; } .stamp { opacity:.85; transform:rotate(-14deg); }
-      .js .rv { opacity:1; transform:none; } .manif-t .w { opacity:1; } .float { display:none; }
+      .js .rv { opacity:1; transform:none; } .manif-t .w { opacity:1; } .float { display:none; } .js .h-lg .wi { transform:none; } .odo { display:none; }
     }
   </style>
 </head>
 <body>
   <div class="boot" id="boot" hidden aria-hidden="true">
-    <div class="boot-in"><img src="../images/logo.png" alt="" width="200" height="64"><div class="boot-bar"><i id="bootBar"></i></div></div>
+    <div class="bp a"></div><div class="bp b"></div><span class="cutline"></span>
+    <div class="boot-in">
+      <div class="logo-p">
+        <img class="lp-grip" src="../images/logo.png" alt="">
+        <img class="lp-box" src="../images/logo.png" alt="">
+        <img class="lp-bot" src="../images/logo.png" alt="">
+        <span class="lp-flash"></span>
+      </div>
+      <div class="lights" id="lights"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="boot-msg" id="bootMsg">Preparando el #35</div>
+    </div>
   </div>
   <div class="flagwipe" id="flagwipe" aria-hidden="true"></div>
   <div class="cur" id="cur" aria-hidden="true">35</div>
@@ -484,7 +546,7 @@
             <img src="../images/civic-34-front.jpg" alt="Honda Civic #35, tres cuartos desde el otro lado" draggable="false">
             <img src="../images/civic-door-35.jpg" alt="Honda Civic #35, lateral con el dorsal" draggable="false">
           </div>
-          <div class="tape">Esto no es WebGL. Son fotos con un móvil. Así lo hacemos todo.</div>
+          <div class="tape">Aquí irá el coche en 360º</div>
           <div class="spin-ui">
             <div class="spin-deg" id="spinDeg"><i class="on"></i><i></i><i></i><i></i></div>
             <div class="spin-hint"><svg viewBox="0 0 34 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h30M7 2 2 7l5 5M27 2l5 5-5 5"/></svg>Arrastra para girar</div>
@@ -492,6 +554,8 @@
         </div>
       </div>
     </section>
+
+    <div class="band" aria-hidden="true"><div class="band-t" data-band="-1"><span>El coche más barato de la parrilla</span><span>#35</span><span>El coche más barato de la parrilla</span><span>#35</span><span>El coche más barato de la parrilla</span><span>#35</span></div></div>
 
     <!-- 1a · Cifras -->
     <section class="nums" aria-label="El proyecto en cifras">
@@ -512,7 +576,7 @@
           <span class="sign">No somos el más rápido. Somos el que se recuerda.</span>
         </div>
         <div class="manif-img rv">
-          <img src="../images/team.jpg" alt="El equipo GripMasters en el paddock" loading="lazy">
+          <div class="pw"><img src="../images/team.jpg" alt="El equipo GripMasters en el paddock" loading="lazy"></div>
           <div class="tape">Equipo GripMasters · Castellolí</div>
         </div>
       </div>
@@ -522,10 +586,14 @@
     <section style="padding-top:40px">
       <div class="wrap postal" data-taller>
         <div class="postal-img rv">
-          <img class="t-pista" src="../images/hero.jpg" alt="El #35 en curva durante una carrera" loading="lazy">
-          <img class="t-taller" src="../images/civic-cockpit.jpg" alt="Interior del #35: baquet, arnés y arco" loading="lazy">
-          <img class="lens t-pista" src="../images/civic-cockpit.jpg" alt="" loading="lazy">
-          <img class="lens t-taller" src="../images/hero.jpg" alt="" loading="lazy">
+          <div class="pw">
+            <img class="t-pista" src="../images/hero.jpg" alt="El #35 en curva durante una carrera" loading="lazy">
+            <img class="t-taller" src="../images/civic-cockpit.jpg" alt="Interior del #35: baquet, arnés y arco" loading="lazy">
+          </div>
+          <div class="pw lensbox">
+            <img class="lens t-pista" src="../images/civic-cockpit.jpg" alt="" loading="lazy">
+            <img class="lens t-taller" src="../images/hero.jpg" alt="" loading="lazy">
+          </div>
           <span class="lens-hint" id="lensHint">Pasa el cursor: mira dentro</span>
           <div class="tape t-pista">2º en Castellolí · Amazing Classic Challenge 2026</div>
           <div class="tape t-taller">Baquet y arneses GT2i. Lo demás, ingenio.</div>
@@ -694,7 +762,8 @@
     </section>
 
     <!-- 3c · Galería -->
-    <section id="galeria" style="padding-bottom:60px">
+    <section id="galeria">
+      <div class="gal-stick">
       <div class="wrap strip-ui rv">
         <div>
           <div class="kicker">El #35 en fotos</div>
@@ -710,6 +779,8 @@
         <figure class="shot"><img src="../images/civic-drivers.jpg" alt="Nombres de los pilotos en la ventanilla trasera" loading="lazy" width="1066" height="1600"><figcaption><i>05</i>Los pilotos</figcaption></figure>
         <figure class="shot"><img src="../images/civic-34-front.jpg" alt="Vista tres cuartos delantera del Honda Civic EK3" loading="lazy" width="1600" height="1066"><figcaption><i>06</i>Tres cuartos</figcaption></figure>
         <figure class="shot"><img src="../images/civic-front.jpg" alt="El #35 de frente" loading="lazy" width="1066" height="1600"><figcaption><i>07</i>De frente</figcaption></figure>
+      </div>
+      <div class="wrap gal-prog"><i id="galProg"></i></div>
       </div>
     </section>
 
@@ -830,6 +901,8 @@
       </div>
     </section>
 
+    <div class="band rev" aria-hidden="true"><div class="band-t" data-band="1"><span>Tu logo aquí</span><span>Tu marca en el #35</span><span>Tu logo aquí</span><span>Tu marca en el #35</span><span>Tu logo aquí</span><span>Tu marca en el #35</span></div></div>
+
     <!-- 7 · Contacto -->
     <section id="contacto">
       <div class="wrap contact">
@@ -875,6 +948,7 @@
     </div>
   </footer>
 
+  <div class="odo" id="odo" aria-hidden="true"><small>Odómetro del #35</small><b id="odoV">454.000,0 km</b></div>
   <div class="proto" role="note"><b>Concepto</b><span class="long">Prototipo con el material actual · datos marcados como pendientes</span><a href="../">Web actual</a><button type="button" class="proto-x" aria-label="Cerrar aviso" onclick="this.parentNode.remove()">×</button></div>
 
   <script>
@@ -882,24 +956,30 @@
     const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 
-    /* Arranque con el logo: la barra sigue las imágenes que ya han cargado (mín. 1,1 s, máx. 3,5 s) */
+    /* Arranque: cada luz del semáforo es un 20 % de la carga real (mín. 1,6 s, máx. 4 s). Luces fuera: corte en diagonal. */
     const boot = $("#boot");
     let seen = false; try { seen = sessionStorage.getItem("gm-boot") === "1"; sessionStorage.setItem("gm-boot", "1"); } catch (e) {}
     if (!RM && !seen) {
-      boot.hidden = false; document.documentElement.style.overflow = "hidden";
-      const bar = $("#bootBar"), imgs = [...document.images].filter(i => i.loading !== "lazy" && !boot.contains(i));
-      const t0 = performance.now(); let done = false;
+      boot.hidden = false; boot.classList.add("live");
+      boot.style.setProperty("--cut", (Math.atan2(-.24 * innerHeight, innerWidth) * 180 / Math.PI).toFixed(2) + "deg"); document.documentElement.style.overflow = "hidden";
+      const lights = $$("#lights i"), msg = $("#bootMsg");
+      const imgs = [...document.images].filter(i => i.loading !== "lazy" && !boot.contains(i));
+      const t0 = performance.now(); let lit = 0, done = false;
       const prog = () => imgs.length ? imgs.filter(i => i.complete).length / imgs.length : 1;
-      const finish = () => {
-        if (done) return; done = true; bar.style.transform = "scaleX(1)";
-        setTimeout(() => { boot.classList.add("out"); document.documentElement.style.overflow = ""; }, 250);
-        setTimeout(() => boot.remove(), 1000);
+      const go = () => {
+        done = true; msg.textContent = "Luces fuera";
+        lights.forEach(l => l.classList.remove("on"));
+        boot.classList.add("cut");
+        setTimeout(() => { boot.classList.add("out"); document.documentElement.style.overflow = ""; }, 260);
+        setTimeout(() => boot.remove(), 1200);
       };
       const tick = () => {
         if (done) return;
-        const p = prog(), dt = performance.now() - t0;
-        bar.style.transform = "scaleX(" + Math.max(.08, p * .92) + ")";
-        if ((p >= 1 && dt > 1100) || dt > 3500) finish(); else setTimeout(tick, 120);
+        const dt = performance.now() - t0, byTime = Math.floor((dt - 700) / 190), byLoad = Math.ceil(prog() * 5);
+        const want = dt > 4000 ? 5 : Math.max(0, Math.min(5, byTime, byLoad));
+        while (lit < want) lights[lit++].classList.add("on");
+        if (lit === 5) { msg.textContent = "Atentos…"; setTimeout(go, 420); return; }
+        setTimeout(tick, 60);
       };
       tick();
     } else boot.remove();
@@ -928,12 +1008,61 @@
       ticks.forEach((t, k) => t.classList.toggle("on", k === cur));
       spin.setAttribute("aria-valuenow", cur + 1);
     };
-    let sx = null, base = 0;
+    let sx = null, base = 0, userOff = 0;
+    const scrollStep = () => Math.floor(scrollY / 150);
     spin.addEventListener("pointerdown", e => { sx = e.clientX; base = cur; spin.setPointerCapture(e.pointerId); });
     spin.addEventListener("pointermove", e => { if (sx === null) return; const step = spin.offsetWidth / 7; show(base + Math.round((sx - e.clientX) / step)); });
-    const end = () => { sx = null; };
+    const end = () => { sx = null; userOff = cur - scrollStep(); };
     spin.addEventListener("pointerup", end); spin.addEventListener("pointercancel", end);
-    spin.addEventListener("keydown", e => { if (e.key === "ArrowRight") { show(cur + 1); e.preventDefault(); } if (e.key === "ArrowLeft") { show(cur - 1); e.preventDefault(); } });
+    spin.addEventListener("keydown", e => { if (e.key === "ArrowRight") { show(cur + 1); userOff = cur - scrollStep(); e.preventDefault(); } if (e.key === "ArrowLeft") { show(cur - 1); userOff = cur - scrollStep(); e.preventDefault(); } });
+
+    /* Motor de scroll: el coche gira, las bandas corren, las fotos se desplazan, la galería avanza y el odómetro suma */
+    const heroEl = $("#inicio"), heroTxt = $(".hero-grid > div"), big35 = $(".big35");
+    const bands = $$("[data-band]"), pars = $$(".manif-img, .postal-img");
+    const gal = $("#galeria"), galStrip = $("#strip"), galProg = $("#galProg");
+    const odo = $("#odo"), odoV = $("#odoV");
+    let lastSY = scrollY, meters = 0, galSpan = 0;
+    const pinGal = () => {
+      const want = !RM && innerWidth > 1000;
+      gal.classList.toggle("pin", want);
+      if (!want) { gal.style.height = ""; galStrip.style.transform = ""; return; }
+      galSpan = Math.max(0, galStrip.scrollWidth - innerWidth);
+      gal.style.height = (innerHeight + galSpan) + "px";
+    };
+    const sframe = () => {
+      const y = scrollY, vh = innerHeight;
+      meters += Math.abs(y - lastSY) * .05; lastSY = y;
+      if (!RM) {
+        if (y < heroEl.offsetHeight) {
+          if (sx === null) show(userOff + scrollStep());
+          heroTxt.style.transform = "translateY(" + (y * .18).toFixed(1) + "px)";
+          big35.style.transform = "translateX(" + (-y * .35).toFixed(1) + "px)";
+        }
+        bands.forEach(b => {
+          const r = b.parentNode.getBoundingClientRect(); if (r.bottom < -100 || r.top > vh + 100) return;
+          const k = +b.dataset.band, off = (r.top - vh) * .45;
+          b.style.transform = "translateX(" + (k < 0 ? off - 200 : -off - b.scrollWidth / 2).toFixed(1) + "px)";
+        });
+        pars.forEach(el => {
+          const r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return;
+          el.style.setProperty("--py", (((r.top + r.height / 2) - vh / 2) * -.12).toFixed(1));
+        });
+        if (gal.classList.contains("pin")) {
+          const r = gal.getBoundingClientRect(), p = Math.min(1, Math.max(0, -r.top / Math.max(1, galSpan)));
+          galStrip.style.transform = "translateX(" + (-p * galSpan).toFixed(1) + "px)";
+          galProg.style.setProperty("--gp", p.toFixed(3));
+        }
+      }
+      odo.classList.toggle("on", y > vh * .6);
+      const km = 454000 + meters / 1000;
+      odoV.innerHTML = km.toLocaleString("es-ES", { minimumFractionDigits:3, maximumFractionDigits:3 }).replace(/(,\d{3})$/, "<em>$1</em>") + " km";
+    };
+    let sTick = false;
+    addEventListener("scroll", () => { if (!sTick) { sTick = true; requestAnimationFrame(() => { sTick = false; sframe(); }); } }, { passive:true });
+    addEventListener("resize", () => { pinGal(); sframe(); });
+    pinGal(); sframe();
+    galStrip.querySelectorAll("img").forEach(im => im.addEventListener("load", () => { pinGal(); sframe(); }));
+    addEventListener("load", () => { pinGal(); sframe(); });
 
     /* La factura: el ticket sale de la impresora con el scroll */
     const run = $("#fRun"), rec = $("#receipt"), stamp = $("#stamp"), clip = $(".f-clip");
@@ -1037,6 +1166,25 @@
       $("#needle").style.transform = "rotate(" + (-120 + 240 * 114 / 200) + "deg)";
     };
 
+    /* Títulos: cada palabra en su máscara */
+    $$(".h-lg").forEach(h => {
+      let i = 0;
+      (function wrap(node) {
+        [...node.childNodes].forEach(n => {
+          if (n.nodeType === 3) {
+            const f = document.createDocumentFragment();
+            n.textContent.split(/(\s+)/).forEach(t => {
+              if (!t) return; if (/^\s+$/.test(t)) { f.append(t); return; }
+              const m = document.createElement("span"), w = document.createElement("span");
+              m.className = "wm"; w.className = "wi"; w.style.setProperty("--i", i++); w.textContent = t; m.append(w); f.append(m);
+            });
+            n.replaceWith(f);
+          } else if (n.nodeType === 1 && !n.classList.contains("wm")) wrap(n);
+        });
+      })(h);
+      if (!h.closest(".rv")) h.classList.add("rv");
+    });
+
     /* Entradas al hacer scroll */
     const io = new IntersectionObserver(es => es.forEach(en => {
       if (!en.isIntersecting) return;
@@ -1101,7 +1249,7 @@
     /* Galería: arrastrar con el ratón y botones */
     const strip = $("#strip");
     let sd = null;
-    strip.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") return; sd = { x:e.clientX, l:strip.scrollLeft, moved:false }; strip.classList.add("dragging"); strip.setPointerCapture(e.pointerId); });
+    strip.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse" || gal.classList.contains("pin")) return; sd = { x:e.clientX, l:strip.scrollLeft, moved:false }; strip.classList.add("dragging"); strip.setPointerCapture(e.pointerId); });
     strip.addEventListener("pointermove", e => { if (!sd) return; const dx = e.clientX - sd.x; if (Math.abs(dx) > 3) sd.moved = true; strip.scrollLeft = sd.l - dx; });
     const sEnd = () => { if (!sd) return; sd = null; strip.classList.remove("dragging"); };
     strip.addEventListener("pointerup", sEnd); strip.addEventListener("pointercancel", sEnd);
