@@ -145,9 +145,6 @@
     .story-media figure { margin:0; position:relative; }
     .story-media .main { aspect-ratio:4/3.2; object-fit:cover; object-position:center 40%; width:100%; height:auto; clip-path:polygon(0 0,100% 0,100% calc(100% - 40px),calc(100% - 40px) 100%,0 100%); }
     .story-media figcaption { position:absolute; left:-1px; bottom:26px; background:var(--red); padding:10px 18px; font-family:var(--display); font-size:.85rem; letter-spacing:.18em; text-transform:uppercase; }
-    .story-media .badge { position:absolute; top:-26px; right:-18px; width:132px; height:132px; border-radius:50%; background:var(--ink); border:1px solid var(--line); display:grid; place-items:center; text-align:center; font-family:var(--display); text-transform:uppercase; line-height:1; box-shadow:0 20px 40px rgba(0,0,0,.5); }
-    .story-media .badge b { display:block; font-size:2.6rem; font-weight:600; color:var(--red); }
-    .story-media .badge span { display:block; font-size:.68rem; letter-spacing:.16em; margin-top:4px; color:#ddd; }
 
     /* ---------- por qué ---------- */
     .why-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:2px; background:var(--paper-line); border:2px solid var(--paper-line); }
@@ -410,8 +407,7 @@
       .road { grid-template-columns:1fr; gap:30px; }
       .road::before { left:11px; right:auto; top:0; bottom:0; width:2px; height:auto; background:repeating-linear-gradient(180deg, var(--paper-line) 0 10px, transparent 10px 18px); }
       .road-step { padding:0 0 0 50px; }
-      .story-media .badge { right:8px; }
-    }
+      }
     @media (max-width:600px) {
       .wrap { width:calc(100% - 36px); }
       .topbar { --nav-h:80px; --logo-h:44px; }
@@ -489,7 +485,6 @@
 
         <div class="hero-foot">
           <div class="hero-meta">
-            <span><b>Subcampeones</b> de Catalunya 2026</span>
             <span><b>Campeonato Catalán</b> de Resistencia</span>
             <span><b>Honda Civic EK3</b> · #35</span>
           </div>
@@ -513,9 +508,9 @@
     <!-- =============== CIFRAS =============== -->
     <div class="stats">
       <div class="wrap stats-grid">
-        <div class="stat reveal"><b>2º</b><span>Subcampeones del Campeonato de Catalunya 2026</span></div>
-        <div class="stat reveal d1"><b data-count="450000">450.000</b><span>kilómetros acumulados por el #35</span></div>
-        <div class="stat reveal d2"><b>5</b><span>pruebas en 2027: cinco fines de semana de visibilidad</span></div>
+        <div class="stat reveal"><b data-count="450000">450.000</b><span>kilómetros acumulados por el #35</span></div>
+        <div class="stat reveal d1"><b>5</b><span>pruebas en 2027: cinco fines de semana de visibilidad</span></div>
+        <div class="stat reveal d2"><b>7</b><span>espacios para tu marca en el #35</span></div>
         <div class="stat reveal d3"><b>24&nbsp;h</b><span>el objetivo final del proyecto</span></div>
       </div>
     </div>
@@ -528,15 +523,13 @@
           <h2 class="h-lg">Pasión de verdad,<br><span class="red">presupuesto</span> mínimo</h2>
           <p><strong>GripMasters nace de una convicción:</strong> los coches, la competición y las ganas de disfrutar del motorsport deberían estar al alcance de todos los bolsillos.</p>
           <p>Somos un grupo de amigos que ha convertido esa pasión en un equipo de resistencia. Preparamos el coche con nuestras manos, compartimos paddock con equipos con mucho más presupuesto y aprendemos carrera tras carrera.</p>
-          <p>Y funciona: en 2026 acabamos <strong>subcampeones de Catalunya</strong>.</p>
           <p class="quote">No somos el coche más rápido. Somos el que todo el mundo recuerda.</p>
         </div>
         <div class="story-media reveal d2">
           <figure>
-            <img class="main" src="images/team.jpg" alt="El equipo GripMasters con el trofeo de subcampeones en el paddock" loading="lazy" width="1600" height="1067">
+            <img class="main" src="images/team.jpg" alt="El equipo GripMasters en el paddock" loading="lazy" width="1600" height="1067">
             <figcaption>Equipo GripMasters · Castellolí</figcaption>
           </figure>
-          <div class="badge" aria-hidden="true"><div><b>2º</b><span>Catalunya<br>2026</span></div></div>
         </div>
       </div>
     </section>
@@ -727,9 +720,9 @@
 
         <div class="road reveal">
           <div class="road-step done">
-            <small>2026 · Conseguido</small>
-            <h3>Subcampeones de Catalunya</h3>
-            <p>Segundo puesto final con el coche más humilde. El concepto funciona.</p>
+            <small>Hecho</small>
+            <h3>El #35, en pista</h3>
+            <p>Un Civic de 450.000&nbsp;km preparado con nuestras manos y el menor presupuesto posible.</p>
           </div>
           <div class="road-step now">
             <small>2027 · En marcha</small>
