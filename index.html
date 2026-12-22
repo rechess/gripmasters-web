@@ -158,61 +158,6 @@
     .why h3 { margin:0 0 12px; font-family:var(--display); font-weight:500; font-size:1.5rem; line-height:1.05; text-transform:uppercase; }
     .why p { margin:0; font-size:.96rem; color:var(--muted-dark); transition:color .25s; }
 
-    /* ---------- mapa de espacios ---------- */
-    .livery { display:grid; grid-template-columns:1.55fr 1fr; gap:28px; align-items:stretch; }
-    .livery > * { min-width:0; }
-    .livery-stage { position:relative; align-self:start; aspect-ratio:1600/1066; overflow:hidden; background:#222; }
-    .livery-stage img { width:100%; height:100%; object-fit:cover; filter:saturate(.9) brightness(.82); }
-    .livery-stage::after { content:""; position:absolute; inset:0; background:linear-gradient(0deg, rgba(11,11,12,.55), transparent 40%); pointer-events:none; }
-    .hotspot { position:absolute; z-index:2; width:34px; height:34px; margin:-17px 0 0 -17px; border-radius:50%; border:0; padding:0; background:transparent; cursor:pointer; display:grid; place-items:center; }
-    .hotspot::before { content:""; position:absolute; inset:0; border-radius:50%; background:rgba(208,20,44,.35); animation:pulse 2.2s ease-out infinite; }
-    .hotspot span { position:relative; width:22px; height:22px; border-radius:50%; background:var(--red); border:2px solid #fff; color:#fff; font-family:var(--display); font-size:.72rem; font-weight:600; display:grid; place-items:center; transition:transform .2s; }
-    .hotspot:hover span, .hotspot.active span { transform:scale(1.25); background:#fff; color:var(--red); border-color:var(--red); }
-    .hotspot.active::before { background:rgba(255,255,255,.35); }
-    @keyframes pulse { 0% { transform:scale(.6); opacity:1; } 100% { transform:scale(1.9); opacity:0; } }
-    .stage-tag { position:absolute; z-index:2; left:18px; bottom:16px; font-family:var(--display); font-size:.8rem; letter-spacing:.2em; text-transform:uppercase; color:#ddd; }
-    .zone-panel { background:var(--ink-2); border:1px solid var(--line); display:flex; flex-direction:column; }
-    .zone-detail { padding:28px 28px 24px; border-bottom:1px solid var(--line); min-height:250px; }
-    .zone-detail .tier { display:inline-block; padding:4px 10px; font-family:var(--display); font-size:.75rem; letter-spacing:.2em; text-transform:uppercase; background:var(--red); }
-    .zone-detail .tier.t-dest { background:#fff; color:var(--ink); }
-    .zone-detail .tier.t-std { background:transparent; box-shadow:inset 0 0 0 1px #777; color:#ccc; }
-    .zone-detail h3 { margin:14px 0 10px; font-family:var(--display); font-weight:500; font-size:2rem; text-transform:uppercase; line-height:1; }
-    .zone-detail p { margin:0 0 18px; color:#bdbcb8; font-size:.96rem; }
-    .meter { display:flex; align-items:center; gap:12px; font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); }
-    .meter i { display:flex; gap:4px; }
-    .meter i b { width:20px; height:8px; background:#33353a; transform:skewX(-24deg); transition:background .3s; }
-    .meter i b.on { background:var(--red); }
-    .zone-list { list-style:none; margin:0; padding:8px 0; flex:1; }
-    .zone-list button { width:100%; display:flex; align-items:center; gap:14px; padding:11px 28px; background:none; border:0; color:#bdbcb8; text-align:left; cursor:pointer; font-size:.95rem; transition:background .2s, color .2s; }
-    .zone-list button em { font-style:normal; width:22px; height:22px; flex-shrink:0; border:1px solid #555; border-radius:50%; display:grid; place-items:center; font-family:var(--display); font-size:.72rem; }
-    .zone-list button small { margin-left:auto; font-size:.68rem; letter-spacing:.14em; text-transform:uppercase; color:#777; }
-    .zone-list button:hover { background:var(--ink-3); color:#fff; }
-    .zone-list button.active { background:var(--ink-3); color:#fff; box-shadow:inset 3px 0 0 var(--red); }
-    .zone-list button.active em { background:var(--red); border-color:var(--red); color:#fff; }
-    .extras { display:flex; flex-wrap:wrap; gap:10px; margin-top:28px; align-items:center; }
-    .extras > span { font-family:var(--display); font-size:.82rem; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); margin-right:8px; }
-    .chip { padding:9px 16px; border:1px solid var(--line); font-size:.88rem; color:#ddd; background:var(--ink-2); }
-    .chip::before { content:"+ "; color:var(--red); font-weight:700; }
-
-    /* ---------- formatos ---------- */
-    .tiers { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; align-items:stretch; }
-    .tier-card { position:relative; display:flex; flex-direction:column; background:#fff; border:1px solid var(--paper-line); padding:36px 32px 32px; transition:transform .25s, box-shadow .25s; }
-    .tier-card:hover { transform:translateY(-6px); box-shadow:0 26px 50px -24px rgba(0,0,0,.35); }
-    .tier-card .lvl { font-family:var(--display); font-size:.82rem; letter-spacing:.22em; text-transform:uppercase; color:var(--red); }
-    .tier-card h3 { margin:12px 0 6px; font-family:var(--display); font-weight:600; font-size:2.3rem; line-height:1; text-transform:uppercase; }
-    .tier-card .for { margin:0 0 24px; color:var(--muted-dark); font-size:.95rem; min-height:3em; }
-    .tier-card ul { list-style:none; margin:0 0 30px; padding:22px 0 0; border-top:1px solid var(--paper-line); display:grid; gap:12px; flex:1; }
-    .tier-card li { position:relative; padding-left:26px; font-size:.95rem; }
-    .tier-card li::before { content:""; position:absolute; left:0; top:.5em; width:12px; height:6px; background:var(--red); transform:skewX(-30deg); }
-    .tier-card .btn { align-self:flex-start; }
-    .tier-card.featured { background:var(--ink); color:var(--text); border-color:var(--ink); transform:translateY(-14px); }
-    .tier-card.featured:hover { transform:translateY(-20px); }
-    .tier-card.featured .for { color:#a9a8a4; }
-    .tier-card.featured ul { border-color:var(--line); }
-    .tier-card.featured::before { content:"Recomendado"; position:absolute; top:-1px; right:24px; transform:translateY(-50%); background:var(--red); color:#fff; padding:6px 12px; font-family:var(--display); font-size:.72rem; letter-spacing:.18em; text-transform:uppercase; }
-    .tiers-note { margin-top:40px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:18px; align-items:center; padding:22px 28px; border:1px dashed #a9a297; font-size:.98rem; color:#3b3935; }
-    .tiers-note b { font-family:var(--display); font-weight:500; text-transform:uppercase; letter-spacing:.06em; font-size:1.1rem; color:var(--ink); }
-
     /* ---------- coche ---------- */
     .car { display:grid; grid-template-columns:.95fr 1.05fr; gap:clamp(36px, 5vw, 72px); align-items:start; }
     .car-specs { display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--line); border:1px solid var(--line); margin:32px 0 30px; }
@@ -379,9 +324,6 @@
     /* ---------- responsive ---------- */
     @media (max-width:1080px) {
       .why-grid { grid-template-columns:repeat(2,1fr); }
-      .livery { grid-template-columns:1fr; }
-      .zone-detail { min-height:0; }
-      .zone-list { display:grid; grid-template-columns:1fr 1fr; }
       .car { grid-template-columns:1fr; }
       .gallery { position:static; }
       .races { grid-template-columns:repeat(3,1fr); }
@@ -403,9 +345,6 @@
       .stat:nth-child(n+3) { border-top:1px solid rgba(255,255,255,.25); }
       .sec-head, .story, .contact-grid { grid-template-columns:1fr; }
       .sec-head p { justify-self:start; }
-      .tiers { grid-template-columns:1fr; max-width:560px; }
-      .tier-card.featured { transform:none; margin-top:14px; }
-      .tier-card.featured:hover { transform:translateY(-6px); }
       .road { grid-template-columns:1fr; gap:30px; }
       .road::before { left:11px; right:auto; top:0; bottom:0; width:2px; height:auto; background:repeating-linear-gradient(180deg, var(--paper-line) 0 10px, transparent 10px 18px); }
       .road-step { padding:0 0 0 50px; }
@@ -429,9 +368,6 @@
       @keyframes ringM { 0% { transform:scale(2); opacity:.9; } 100% { transform:scale(4); opacity:0; } }
       .stat { padding:26px 18px; }
       .why-grid { grid-template-columns:1fr; }
-      .zone-list { grid-template-columns:1fr; }
-      .hotspot { width:28px; height:28px; margin:-14px 0 0 -14px; }
-      .hotspot span { width:18px; height:18px; font-size:.62rem; }
       .gallery { grid-template-columns:repeat(2,1fr); grid-auto-rows:130px; }
       .g1 { grid-column:span 2; grid-row:span 2; }
       .g2, .g3, .g4, .g5 { grid-column:span 1; grid-row:span 2; }
@@ -457,7 +393,7 @@
       </a>
       <nav class="navlinks" id="navlinks" aria-label="Principal">
         <a href="#historia">Historia</a>
-        <a href="#espacios">Tu marca en el #35</a>
+        <a href="#porque">Para tu marca</a>
         <a href="#coche">El coche</a>
         <a href="#temporada">Temporada 2027</a>
         <a class="btn" href="#contacto">Patrocínanos</a>
@@ -481,7 +417,7 @@
         <h1 class="h-xl">El coche <span class="red">más barato</span> de la parrilla</h1>
         <p class="lead">Un Honda Civic con 454.000&nbsp;km, un grupo de amigos y un objetivo: terminar unas 24&nbsp;horas. Buscamos marcas que quieran contar esta historia con nosotros.</p>
         <div class="hero-actions">
-          <a class="btn" href="#espacios">Patrocina el #35 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn" href="#contacto">Patrocina el #35 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <a class="btn ghost" href="#historia">Conoce el proyecto</a>
         </div>
 
@@ -576,106 +512,12 @@
       </div>
     </section>
 
-    <!-- =============== ESPACIOS =============== -->
-    <section class="sec" id="espacios">
-      <div class="wrap">
-        <div class="sec-head">
-          <div class="reveal">
-            <div class="kicker">03 · Tu marca en el #35</div>
-            <h2 class="h-lg">Elige tu sitio<br>en el coche</h2>
-          </div>
-          <p class="reveal d1">Pulsa sobre los puntos del coche para ver cada espacio, su nivel de exposición y con qué marcas encaja mejor.</p>
-        </div>
-
-        <div class="livery reveal">
-          <div class="livery-stage" id="liveryStage">
-            <img src="images/civic-ek3.jpg" alt="Honda Civic EK3 #35 de GripMasters, vista tres cuartos delantera" loading="lazy" width="1600" height="1066">
-            <div class="stage-tag">Honda Civic EK3 · #35</div>
-          </div>
-          <div class="zone-panel">
-            <div class="zone-detail" id="zoneDetail" aria-live="polite">
-              <span class="tier" id="zTier">Premium</span>
-              <h3 id="zName">Lateral trasero</h3>
-              <p id="zText"></p>
-              <div class="meter"><span>Exposición</span><i id="zMeter"><b></b><b></b><b></b><b></b><b></b></i></div>
-            </div>
-            <ul class="zone-list" id="zoneList"></ul>
-          </div>
-        </div>
-
-        <div class="extras reveal">
-          <span>Fuera del coche</span>
-          <div class="chip">Monos y ropa del equipo</div>
-          <div class="chip">Vídeos en YouTube</div>
-          <div class="chip">Publicaciones en Instagram</div>
-          <div class="chip">Logo en esta web</div>
-          <div class="chip">Experiencias en circuito</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =============== FORMATOS =============== -->
-    <section class="sec light slant-top" id="formatos">
-      <div class="wrap">
-        <div class="sec-head">
-          <div class="reveal">
-            <div class="kicker">04 · Formatos</div>
-            <h2 class="h-lg">Tres maneras<br>de subirte</h2>
-          </div>
-          <p class="reveal d1">Aportación económica, en material o en servicios. Cada colaboración se diseña a medida para que tenga sentido para ambas partes.</p>
-        </div>
-        <div class="tiers">
-          <article class="tier-card reveal">
-            <div class="lvl">Nivel 01</div>
-            <h3>Partner técnico</h3>
-            <p class="for">Para marcas de recambios, componentes, equipamiento o servicios.</p>
-            <ul>
-              <li>Logo en aleta delantera o ventanillas</li>
-              <li>Tu producto probado en carreras reales</li>
-              <li>Contenido técnico en redes sociales</li>
-              <li>Presencia en la web del equipo</li>
-            </ul>
-            <a class="btn dark" href="#contacto" data-tier="Partner técnico">Me interesa</a>
-          </article>
-          <article class="tier-card featured reveal d1">
-            <div class="lvl">Nivel 02</div>
-            <h3>Partner oficial</h3>
-            <p class="for">Para marcas que buscan visibilidad destacada y contenido propio.</p>
-            <ul>
-              <li>Capó, parasol o placa de dorsal</li>
-              <li>Logo en monos y ropa del equipo</li>
-              <li>Publicaciones dedicadas en Instagram y YouTube</li>
-              <li>Presencia destacada en la web</li>
-            </ul>
-            <a class="btn" href="#contacto" data-tier="Partner oficial">Me interesa</a>
-          </article>
-          <article class="tier-card reveal d2">
-            <div class="lvl">Nivel 03</div>
-            <h3>Main partner</h3>
-            <p class="for">Para la marca que quiere ser la cara del proyecto rumbo a las 24&nbsp;horas.</p>
-            <ul>
-              <li>Laterales completos del #35</li>
-              <li>Tu marca en el nombre del equipo</li>
-              <li>Presencia en todo el contenido de la temporada</li>
-              <li>Experiencias en circuito para tu equipo o tus clientes</li>
-            </ul>
-            <a class="btn dark" href="#contacto" data-tier="Main partner">Me interesa</a>
-          </article>
-        </div>
-        <div class="tiers-note reveal">
-          <b>¿Tienes otra idea?</b>
-          <span>Material, logística, transporte, talleres, alojamiento… Si suma al proyecto, hablemos.</span>
-          <a class="btn dark" href="#contacto" data-tier="Otra propuesta">Proponer</a>
-        </div>
-      </div>
-    </section>
-
     <!-- =============== EL COCHE =============== -->
     <section class="sec" id="coche">
       <div class="wrap">
         <div class="car">
           <div class="reveal">
-            <div class="kicker">05 · El coche</div>
+            <div class="kicker">03 · El coche</div>
             <h2 class="h-lg" style="margin-top:18px">Honda Civic<br><span class="red">EK3</span> · #35</h2>
             <p class="lead" style="margin-top:22px">Un humilde Civic preparado con el menor presupuesto posible y mucho ingenio. Fiable, honesto y con más kilómetros que casi nadie en la parrilla.</p>
             <div class="car-specs">
@@ -715,7 +557,7 @@
       <div class="wrap">
         <div class="sec-head">
           <div class="reveal">
-            <div class="kicker">06 · Temporada 2027</div>
+            <div class="kicker">04 · Temporada 2027</div>
             <h2 class="h-lg">Rumbo a las<br><span class="red">24 horas</span></h2>
           </div>
           <p class="reveal d1">Toda esta aventura tiene un único objetivo: correr unas 24&nbsp;horas con el coche más barato de la parrilla. Cada carrera de 2027 es un paso hacia esa meta.</p>
@@ -778,7 +620,7 @@
       <div class="wrap">
         <div class="sec-head">
           <div class="reveal">
-            <div class="kicker">07 · Ya están a bordo</div>
+            <div class="kicker">05 · Ya están a bordo</div>
             <h2 class="h-lg">Marcas que ya<br>corren con nosotros</h2>
           </div>
           <p class="reveal d1">Gracias a ellas, el #35 sale a pista en cada carrera. Hay sitio para una más.</p>
@@ -808,7 +650,7 @@
     <section class="sec contact" id="contacto">
       <div class="wrap contact-grid">
         <div class="reveal">
-          <div class="kicker">08 · Hablemos</div>
+          <div class="kicker">06 · Hablemos</div>
           <h2 class="h-xl">Tu logo<br>aquí</h2>
           <p class="lead">Cuéntanos qué buscas y te preparamos una propuesta a medida. Respondemos personalmente a cada mensaje.</p>
           <div class="socials">
@@ -856,7 +698,7 @@
       <img src="images/logo.png" alt="GripMasters Motorsport" width="880" height="316">
       <nav aria-label="Pie de página">
         <a href="#historia">Historia</a>
-        <a href="#espacios">Espacios</a>
+        <a href="#porque">Para tu marca</a>
         <a href="#coche">El coche</a>
         <a href="#temporada">Temporada</a>
         <a href="#contacto">Contacto</a>
@@ -938,61 +780,6 @@
     } else {
       countdown.hidden = true;
     }
-
-    /* ---- mapa de espacios publicitarios ---- */
-    const ZONES = [
-      { name:"Lateral trasero", tier:"Premium", lvl:5, x:33, y:54,
-        text:"La superficie más grande del coche y la que más aparece en fotos y vídeos en curva. Hoy la luce Petrolheart." },
-      { name:"Placa de dorsal", tier:"Destacado", lvl:4, x:43.5, y:52,
-        text:"Pegada al #35, el punto donde se fija cualquier mirada. Sale en cada foto de carrera." },
-      { name:"Capó", tier:"Premium", lvl:5, x:67, y:45,
-        text:"Protagonista en las fotos frontales, en la parrilla de salida y en las cámaras de los rivales que nos siguen." },
-      { name:"Parasol", tier:"Destacado", lvl:4, x:53, y:36.5,
-        text:"Franja superior del parabrisas: la primera lectura en cualquier imagen frontal y en las cámaras a bordo." },
-      { name:"Aleta delantera", tier:"Estándar", lvl:3, x:59, y:59,
-        text:"Ideal para partners técnicos. Visible en planos laterales y de tres cuartos. Hoy la luce GT2i." },
-      { name:"Ventanillas laterales", tier:"Estándar", lvl:2, x:32, y:41,
-        text:"Junto a los nombres de los pilotos. Muy presente en las fotos de paddock y en los primeros planos." },
-      { name:"Paragolpes delantero", tier:"Estándar", lvl:3, x:76, y:63,
-        text:"Encima de la matrícula y bajo la parrilla: aparece en todas las fotos frontales del coche." }
-    ];
-    const stage = document.getElementById("liveryStage");
-    const list = document.getElementById("zoneList");
-    const tierClass = { "Premium":"", "Destacado":"t-dest", "Estándar":"t-std" };
-    const spots = [], items = [];
-    ZONES.forEach((z, i) => {
-      const hs = document.createElement("button");
-      hs.type = "button"; hs.className = "hotspot";
-      hs.style.left = z.x + "%"; hs.style.top = z.y + "%";
-      hs.setAttribute("aria-label", "Espacio " + (i+1) + ": " + z.name);
-      hs.innerHTML = "<span>" + (i+1) + "</span>";
-      hs.addEventListener("click", () => selectZone(i));
-      stage.appendChild(hs); spots.push(hs);
-
-      const li = document.createElement("li");
-      const b = document.createElement("button");
-      b.type = "button";
-      b.innerHTML = "<em>" + (i+1) + "</em>" + z.name + "<small>" + z.tier + "</small>";
-      b.addEventListener("click", () => selectZone(i));
-      li.appendChild(b); list.appendChild(li); items.push(b);
-    });
-    function selectZone(i) {
-      const z = ZONES[i];
-      const tier = document.getElementById("zTier");
-      tier.textContent = z.tier; tier.className = "tier " + tierClass[z.tier];
-      document.getElementById("zName").textContent = z.name;
-      document.getElementById("zText").textContent = z.text;
-      [...document.getElementById("zMeter").children].forEach((b, k) => b.classList.toggle("on", k < z.lvl));
-      spots.forEach((s, k) => { s.classList.toggle("active", k === i); s.setAttribute("aria-pressed", String(k === i)); });
-      items.forEach((s, k) => { s.classList.toggle("active", k === i); s.setAttribute("aria-pressed", String(k === i)); });
-    }
-    selectZone(0);
-
-    /* ---- formatos -> preselecciona en el formulario ---- */
-    document.querySelectorAll("[data-tier]").forEach(a => a.addEventListener("click", () => {
-      const r = document.querySelector('#tierPills input[value="' + a.dataset.tier + '"]');
-      if (r) r.checked = true;
-    }));
 
     /* ---- formulario -> mailto ---- */
     document.getElementById("sponsorForm").addEventListener("submit", e => {
