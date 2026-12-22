@@ -119,9 +119,11 @@
     .stats { background:var(--red); position:relative; }
     .stats-grid { display:grid; grid-template-columns:repeat(4,1fr); }
     .stat { padding:34px 28px 30px; position:relative; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; text-align:center; }
+    .stat .nw { display:inline; margin:0; white-space:nowrap; }
+    @media (max-width:430px) { .stat .nw { white-space:normal; } }
     .stat + .stat::before { content:""; position:absolute; left:0; top:24px; bottom:24px; width:1px; background:rgba(255,255,255,.28); transform:skewX(-14deg); }
     .stat b { display:block; font-family:var(--display); font-weight:600; font-size:clamp(2.6rem, 4.6vw, 4rem); line-height:1; letter-spacing:-.01em; }
-    .stat span { display:block; margin-top:8px; font-size:.86rem; font-weight:600; line-height:1.35; color:rgba(255,255,255,.85); max-width:24ch; }
+    .stat span { display:block; margin-top:8px; font-size:.86rem; font-weight:600; line-height:1.35; color:rgba(255,255,255,.85); max-width:32ch; text-wrap:balance; }
 
     /* ---------- secciones ---------- */
     section { position:relative; }
@@ -510,7 +512,7 @@
       <div class="wrap stats-grid">
         <div class="stat reveal"><b data-count="454000">454.000</b><span>kilómetros acumulados</span></div>
         <div class="stat reveal d1"><b>5</b><span>fines de semana de visibilidad</span></div>
-        <div class="stat reveal d2"><b>2ª</b><span>posición en la Round&nbsp;4 del Amazing Classic Challenge&nbsp;2026</span></div>
+        <div class="stat reveal d2"><b>2ª</b><span>posición en la Round&nbsp;4 del<br><span class="nw">Amazing Classic Challenge&nbsp;2026</span></span></div>
         <div class="stat reveal d3"><b>24&nbsp;h</b><span>el objetivo final del proyecto</span></div>
       </div>
     </div>
