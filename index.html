@@ -149,14 +149,14 @@
     .story-media figcaption { position:absolute; left:-1px; bottom:26px; background:var(--red); padding:10px 18px; font-family:var(--display); font-size:.85rem; letter-spacing:.18em; text-transform:uppercase; }
 
     /* ---------- por qué ---------- */
-    .why-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:2px; background:var(--paper-line); border:2px solid var(--paper-line); }
-    .why { background:var(--paper); padding:34px 28px 36px; position:relative; transition:background .25s, color .25s; }
-    .why:hover { background:var(--ink); color:var(--text); }
-    .why:hover p { color:#bdbcb8; }
+    .why-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:2px; background:var(--line); border:2px solid var(--line); }
+    .why { background:var(--ink-2); padding:34px 28px 36px; position:relative; transition:background .25s, color .25s; }
+    .why:hover { background:var(--red); color:#fff; }
+    .why:hover p, .why:hover .why-n, .why:hover .why-ico { color:#fff; }
     .why-n { font-family:var(--display); font-size:.85rem; letter-spacing:.2em; color:var(--red); }
     .why-ico { width:46px; height:46px; margin:26px 0 22px; color:var(--red); }
     .why h3 { margin:0 0 12px; font-family:var(--display); font-weight:500; font-size:1.5rem; line-height:1.05; text-transform:uppercase; }
-    .why p { margin:0; font-size:.96rem; color:var(--muted-dark); transition:color .25s; }
+    .why p { margin:0; font-size:.96rem; color:#bdbcb8; transition:color .25s; }
 
     /* ---------- coche ---------- */
     .car { display:grid; grid-template-columns:.95fr 1.05fr; gap:clamp(36px, 5vw, 72px); align-items:start; }
@@ -168,6 +168,10 @@
     .mods-title { font-family:var(--display); font-size:.82rem; letter-spacing:.22em; text-transform:uppercase; color:var(--muted); margin-bottom:14px; }
     .mods { list-style:none; padding:0; margin:0; display:flex; flex-wrap:wrap; gap:8px; }
     .mods li { padding:7px 13px; border:1px solid var(--line); font-size:.86rem; color:#d6d4cf; }
+    .light .car-specs { background:var(--paper-line); border-color:var(--paper-line); }
+    .light .spec { background:#fff; }
+    .light .spec b sup, .light .mods-title { color:var(--muted-dark); }
+    .light .mods li { border-color:var(--paper-line); color:#3b3935; background:#fff; }
     .gallery { display:grid; grid-template-columns:repeat(6,1fr); grid-auto-rows:118px; gap:10px; position:sticky; top:100px; }
     .car > * { min-width:0; }
     .g-item { position:relative; overflow:hidden; border:0; padding:0; background:var(--ink-3); cursor:zoom-in; }
@@ -393,8 +397,8 @@
       </a>
       <nav class="navlinks" id="navlinks" aria-label="Principal">
         <a href="#historia">Historia</a>
-        <a href="#porque">Para tu marca</a>
         <a href="#coche">El coche</a>
+        <a href="#porque">Para tu marca</a>
         <a href="#temporada">Temporada 2027</a>
         <a class="btn" href="#contacto">Patrocínanos</a>
       </nav>
@@ -473,51 +477,12 @@
       </div>
     </section>
 
-    <!-- =============== POR QUÉ =============== -->
-    <section class="sec light slant-top" id="porque">
-      <div class="wrap">
-        <div class="sec-head">
-          <div class="reveal">
-            <div class="kicker">02 · Para tu marca</div>
-            <h2 class="h-lg">Por qué ir<br>con nosotros</h2>
-          </div>
-          <p class="reveal d1">Patrocinar GripMasters es asociar tu marca a una historia de esfuerzo, ilusión y superación que la gente quiere seguir.</p>
-        </div>
-        <div class="why-grid">
-          <article class="why reveal">
-            <div class="why-n">01</div>
-            <svg class="why-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M8 40V18l16-10 16 10v22"/><path d="M18 40V28h12v12"/><path d="M4 40h40"/></svg>
-            <h3>Una historia que se cuenta sola</h3>
-            <p>Un Civic de 454.000&nbsp;km rumbo a unas 24&nbsp;horas. Un relato cercano, auténtico y fácil de recordar.</p>
-          </article>
-          <article class="why reveal d1">
-            <div class="why-n">02</div>
-            <svg class="why-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="24" cy="24" r="8"/><path d="M2 24s8-14 22-14 22 14 22 14-8 14-22 14S2 24 2 24z"/></svg>
-            <h3>Visibilidad en pista y paddock</h3>
-            <p>Tu logo en el #35 durante las cinco pruebas del Campeonato Catalán de Resistencia y en cada foto de carrera.</p>
-          </article>
-          <article class="why reveal d2">
-            <div class="why-n">03</div>
-            <svg class="why-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="4" y="10" width="40" height="28" rx="3"/><path d="M20 18l10 6-10 6z"/></svg>
-            <h3>Contenido todo el año</h3>
-            <p>Vídeos a bordo, preparación del coche y el día a día del equipo en YouTube e Instagram. Tu marca vive más allá del fin de semana.</p>
-          </article>
-          <article class="why reveal d3">
-            <div class="why-n">04</div>
-            <svg class="why-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M28 6l-4 14h14L20 42l4-16H10z"/></svg>
-            <h3>Tu producto, puesto a prueba</h3>
-            <p>Probamos componentes y equipamiento en condiciones de resistencia y lo contamos con honestidad. El mejor banco de pruebas.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <!-- =============== EL COCHE =============== -->
-    <section class="sec" id="coche">
+    <section class="sec light slant-top" id="coche">
       <div class="wrap">
         <div class="car">
           <div class="reveal">
-            <div class="kicker">03 · El coche</div>
+            <div class="kicker">02 · El coche</div>
             <h2 class="h-lg" style="margin-top:18px">Honda Civic<br><span class="red">EK3</span> · #35</h2>
             <p class="lead" style="margin-top:22px">Un humilde Civic preparado con el menor presupuesto posible y mucho ingenio. Fiable, honesto y con más kilómetros que casi nadie en la parrilla.</p>
             <div class="car-specs">
@@ -548,6 +513,45 @@
             <button type="button" class="g-item g4"><img src="images/other-projects.jpg" alt="El #35 en carrera por delante de un BMW y un Golf" loading="lazy"></button>
             <button type="button" class="g-item g5"><img src="images/civic-34-front.jpg" alt="Vista tres cuartos delantera del Honda Civic EK3" loading="lazy"></button>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============== POR QUÉ =============== -->
+    <section class="sec" id="porque">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="reveal">
+            <div class="kicker">03 · Para tu marca</div>
+            <h2 class="h-lg">Por qué ir<br>con nosotros</h2>
+          </div>
+          <p class="reveal d1">Patrocinar GripMasters es asociar tu marca a una historia de esfuerzo, ilusión y superación que la gente quiere seguir.</p>
+        </div>
+        <div class="why-grid">
+          <article class="why reveal">
+            <div class="why-n">01</div>
+            <svg class="why-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M8 40V18l16-10 16 10v22"/><path d="M18 40V28h12v12"/><path d="M4 40h40"/></svg>
+            <h3>Una historia que se cuenta sola</h3>
+            <p>Un Civic de 454.000&nbsp;km rumbo a unas 24&nbsp;horas. Un relato cercano, auténtico y fácil de recordar.</p>
+          </article>
+          <article class="why reveal d1">
+            <div class="why-n">02</div>
+            <svg class="why-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="24" cy="24" r="8"/><path d="M2 24s8-14 22-14 22 14 22 14-8 14-22 14S2 24 2 24z"/></svg>
+            <h3>Visibilidad en pista y paddock</h3>
+            <p>Tu logo en el #35 durante las cinco pruebas del Campeonato Catalán de Resistencia y en cada foto de carrera.</p>
+          </article>
+          <article class="why reveal d2">
+            <div class="why-n">03</div>
+            <svg class="why-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="4" y="10" width="40" height="28" rx="3"/><path d="M20 18l10 6-10 6z"/></svg>
+            <h3>Contenido todo el año</h3>
+            <p>Vídeos a bordo, preparación del coche y el día a día del equipo en YouTube e Instagram. Tu marca vive más allá del fin de semana.</p>
+          </article>
+          <article class="why reveal d3">
+            <div class="why-n">04</div>
+            <svg class="why-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M28 6l-4 14h14L20 42l4-16H10z"/></svg>
+            <h3>Tu producto, puesto a prueba</h3>
+            <p>Probamos componentes y equipamiento en condiciones de resistencia y lo contamos con honestidad. El mejor banco de pruebas.</p>
+          </article>
         </div>
       </div>
     </section>
@@ -698,8 +702,8 @@
       <img src="images/logo.png" alt="GripMasters Motorsport" width="880" height="316">
       <nav aria-label="Pie de página">
         <a href="#historia">Historia</a>
-        <a href="#porque">Para tu marca</a>
         <a href="#coche">El coche</a>
+        <a href="#porque">Para tu marca</a>
         <a href="#temporada">Temporada</a>
         <a href="#contacto">Contacto</a>
       </nav>
