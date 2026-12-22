@@ -675,6 +675,19 @@
   </div>
 
   <script>
+    /* ---- PRUEBA TEMPORAL: ?hoy=AAAA-MM-DD simula la fecha (quitar cuando ya no haga falta) ---- */
+    (() => {
+      const m = /^\d{4}-\d{2}-\d{2}$/.test(new URLSearchParams(location.search).get("hoy") || "") && new URLSearchParams(location.search).get("hoy");
+      if (!m) return;
+      const R = Date, off = new R(m + "T12:00:00") - R.now();
+      if (isNaN(off)) return;
+      window.Date = class extends R { constructor(...a) { a.length ? super(...a) : super(R.now() + off); } static now() { return R.now() + off; } };
+      const tag = document.createElement("div");
+      tag.textContent = "Simulando el " + new R(m + "T12:00:00").toLocaleDateString("es-ES", { day:"numeric", month:"long", year:"numeric" });
+      tag.style.cssText = "position:fixed;left:12px;bottom:12px;z-index:200;padding:8px 12px;background:#ffd400;color:#111;font:600 13px/1 Inter,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.4)";
+      document.body.appendChild(tag);
+    })();
+
     document.getElementById("year").textContent = new Date().getFullYear();
 
     /* ---- cabecera y menú ---- */
