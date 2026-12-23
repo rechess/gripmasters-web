@@ -1,0 +1,9 @@
+# Posición de cada circuito en el mapa del calendario (coordenadas del SVG).
+# Lo mantiene el webmaster: para añadir un circuito nuevo hay que calcular su x/y
+# y añadirlo también a la lista de opciones de .pages.yml.
+# lp = posición del nombre respecto al punto: tl (arriba izq.), br (abajo der.), r (derecha)
+Alcarràs:   { x: 542.5, y: 299.9, lp: tl }
+Montmeló:   { x: 814.2, y: 299.3, lp: br }
+Castellolí: { x: 727.0, y: 295.5, lp: tl }
+Calafat:    { x: 591.6, y: 433.6, lp: r }
+Navarra:    { x: 121.6, y: 90.6,  lp: r }

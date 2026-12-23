@@ -1,0 +1,5 @@
+# GitHub Pages construye la web con Jekyll.
+# Los textos están en _data/textos.yml (editables desde Pages CMS, configurado en .pages.yml).
+title: GripMasters Motorsport
+exclude:
+  - index-anterior.html

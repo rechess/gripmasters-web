@@ -1,0 +1,12 @@
+{%- comment -%}
+  Pinta un texto de _data/textos.yml:
+  - escapa el HTML que pueda escribir el editor
+  - [corchetes] -> <span class="red"> o la etiqueta indicada en tag= (strong, b...)
+  - saltos de línea -> <br>
+  - nw=1: cada línea sin cortar (solo si hay varias líneas)
+{%- endcomment -%}
+{%- assign o = include.t | escape | strip | replace: " km", "&nbsp;km" | replace: " horas", "&nbsp;horas" | replace: "Round ", "Round&nbsp;" -%}
+{%- if include.tag -%}{%- assign a = "<" | append: include.tag | append: ">" -%}{%- assign z = "</" | append: include.tag | append: ">" -%}{%- else -%}{%- assign a = '<span class="red">' -%}{%- assign z = "</span>" -%}{%- endif -%}
+{%- assign o = o | replace: "[", a | replace: "]", z | newline_to_br | strip_newlines -%}
+{%- if include.nw and o contains "<br />" -%}{%- assign o = o | replace: "<br />", '</span><br><span class="nw">' | prepend: '<span class="nw">' | append: "</span>" -%}{%- endif -%}
+{{- o -}}

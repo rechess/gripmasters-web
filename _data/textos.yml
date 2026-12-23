@@ -1,0 +1,172 @@
+# Textos de la web de GripMasters.
+# Se editan desde Pages CMS (https://app.pagescms.org) o directamente aquí.
+#
+# Reglas rápidas:
+#   [entre corchetes]  -> destacado (en rojo en los títulos, en negrita en los párrafos)
+#   salto de línea      -> salto de línea en la web (solo en los campos de varias líneas)
+
+meta:
+  titulo_pestana: GripMasters — Motorsport low cost real
+  descripcion: "GripMasters Motorsport: el Honda Civic #35, el coche más barato de la parrilla del Campeonato Catalán de Resistencia. Buscamos marcas que quieran contar esta historia con nosotros."
+  compartir_titulo: "GripMasters Motorsport — Patrocina el #35"
+  compartir_texto: El coche más barato de la parrilla. Rumbo a unas 24 horas. Temporada 2027 ADCC.
+
+menu:
+  historia: Historia
+  coche: El coche
+  marca: Para tu marca
+  temporada: Temporada 2027
+  boton: Contáctanos
+
+portada:
+  antetitulo: GripMasters Motorsport · Temporada 2027
+  titulo: El coche [más barato] de la parrilla
+  texto: "Un Honda Civic con 454.000 km, un grupo de amigos y un objetivo: terminar unas 24 horas. Buscamos marcas que quieran contar esta historia con nosotros."
+  boton_principal: "Patrocina el #35"
+  boton_secundario: Conoce el proyecto
+  datos:
+    - "[Campeonato Catalán] de Resistencia"
+    - "[Honda Civic EK3] · #35"
+  cuenta_atras: Próxima carrera
+
+cifras:
+  - numero: "454.000"
+    texto: kilómetros acumulados
+  - numero: "5"
+    texto: fines de semana de visibilidad
+  - numero: "2ª"
+    texto: |-
+      posición en la Round 4 del
+      Amazing Classic Challenge 2026
+  - numero: "24 h"
+    texto: el objetivo final del proyecto
+
+historia:
+  antetitulo: La historia
+  titulo: |-
+    Pasión por el
+    [motorsport]
+  parrafos:
+    - "[GripMasters nace con una idea:] los coches, la competición y las ganas de disfrutar del motorsport deberían estar al alcance de todos los bolsillos."
+    - Somos un grupo de amigos que ha convertido esa pasión en un equipo de carreras. Preparamos el coche con nuestras manos e intentamos aprender de todos los equipos que nos rodean en cada carrera.
+    - En 2026 logramos la [segunda posición en la Round 4 del Amazing Classic Challenge] en el Circuito de Castellolí.
+  cita: |-
+    No tenemos el coche más rápido,
+    pero somos el equipo con el que te sientes identificado.
+  pie_de_foto: Equipo GripMasters
+
+coche:
+  antetitulo: El coche
+  titulo: |-
+    Honda Civic
+    [EK3] · #35
+  texto: Un humilde Civic preparado con el menor presupuesto posible y mucho ingenio. Fiable, honesto y con más kilómetros que casi nadie en la parrilla.
+  ficha:
+    - etiqueta: Potencia
+      valor: "114"
+      unidad: CV
+    - etiqueta: Peso
+      valor: "1020"
+      unidad: kg
+    - etiqueta: Motor
+      valor: D15Z6
+      unidad: ""
+    - etiqueta: Kilometraje
+      valor: "454.000"
+      unidad: km
+  preparacion_titulo: Preparación
+  preparacion:
+    - Arco de 6 puntos AST
+    - Asientos GT2i FIA
+    - Arneses de 6 puntos GT2i
+    - Volante GT2i
+    - Suspensiones MaXpeedingRods
+    - Frenos de 282 mm
+    - Latiguillos metálicos
+    - Llantas Speedline 2104
+    - Colectores AliExpress
+    - Escape tipo Spoon
+    - Admisión AliExpress
+
+marca:
+  antetitulo: Para tu marca
+  titulo: |-
+    Por qué ir
+    con nosotros
+  texto: Patrocinar GripMasters es asociar tu marca a una historia de esfuerzo, ilusión y superación que la gente quiere seguir.
+  razones:
+    - titulo: Una historia que se cuenta sola
+      texto: Un Civic de 454.000 km rumbo a unas 24 horas. Un relato cercano, auténtico y fácil de recordar.
+    - titulo: Visibilidad en pista y paddock
+      texto: "Tu logo en el #35 durante las cinco pruebas del Campeonato Catalán de Resistencia y en cada foto de carrera."
+    - titulo: Contenido todo el año
+      texto: Vídeos a bordo, preparación del coche y el día a día del equipo en YouTube e Instagram. Tu marca vive más allá del fin de semana.
+    - titulo: Tu producto, puesto a prueba
+      texto: Probamos componentes y equipamiento en condiciones de resistencia y lo contamos con honestidad. El mejor banco de pruebas.
+
+temporada:
+  antetitulo: Temporada 2027
+  titulo: |-
+    Rumbo a las
+    [24 horas]
+  texto: "Toda esta aventura tiene un único objetivo: correr unas 24 horas con el coche más barato de la parrilla. Cada carrera de 2027 es un paso hacia esa meta."
+  etapas:
+    - etiqueta: 2026 · Conseguido
+      titulo: 2º en Castellolí
+      texto: Segunda posición en la Round 4 del Amazing Classic Challenge 2026, en el Circuito de Castellolí, con el coche más humilde de la parrilla.
+    - etiqueta: 2027 · En marcha
+      titulo: Campeonato Catalán de Resistencia
+      texto: "Fiabilidad, estrategia de relevos y paradas en box: el banco de pruebas real."
+    - etiqueta: El objetivo
+      titulo: Unas 24 horas
+      texto: Llegar a la bandera a cuadros sin presupuestos desorbitados. Con tu marca a bordo.
+
+calendario:
+  antetitulo: Calendario provisional
+  titulo: 5 rondas · 5 desafíos
+  texto: Campeonato Catalán de Resistencia organizado por ADCC (Amazing Drives).
+  boton: Web oficial ADCC
+  enlace: https://adcc.es/
+  etiqueta_ronda: Ronda
+  nota: "* Fechas y circuitos sujetos a confirmación definitiva por la organización (ADCC)."
+  rondas:
+    - fecha: "2027-02-06"
+      circuito: Alcarràs
+      por_confirmar: false
+    - fecha: "2027-04-03"
+      circuito: Montmeló
+      por_confirmar: true
+    - fecha: "2027-05-29"
+      circuito: Castellolí
+      por_confirmar: false
+    - fecha: "2027-09-04"
+      circuito: Calafat
+      por_confirmar: true
+    - fecha: "2027-10-30"
+      circuito: Navarra
+      por_confirmar: false
+
+partners:
+  antetitulo: Ya están a bordo
+  titulo: |-
+    Marcas que ya
+    corren con nosotros
+  texto: |-
+    Gracias a ellas, el #35 sale a pista en cada carrera.
+    Siempre hay sitio para una más.
+
+contacto:
+  antetitulo: Hablemos
+  titulo: |-
+    Tu logo
+    en el Civic
+  parrafos:
+    - Creemos en las relaciones auténticas y en construir proyectos junto a personas y marcas que comparten nuestra pasión por el motorsport.
+    - ¿Quieres seguir nuestra actividad, ver nuestros vídeos en pista o proponernos una colaboración? Encuéntranos en Instagram, YouTube o correo electrónico.
+  recuadro_titulo: Formemos parte del mismo equipo
+  recuadro_texto: Colaboraciones, patrocinio, material, soporte técnico o cualquier propuesta que tenga sentido para ambas partes.
+
+pie:
+  temporada: Temporada
+  contacto: Contacto
+  lema: GripMasters · Motorsport low cost real
