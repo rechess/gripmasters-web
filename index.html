@@ -497,26 +497,30 @@
           <article class="why reveal">
             <div class="why-n">01</div>
             <svg class="why-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M8 40V18l16-10 16 10v22"/><path d="M18 40V28h12v12"/><path d="M4 40h40"/></svg>
-            <h3>{{ x.marca.razones[0].titulo | escape }}</h3>
-            <p>{% include t.html t=x.marca.razones[0].texto %}</p>
+            {%- assign rz = x.marca.razones[0] %}
+            <h3>{{ rz.titulo | escape }}</h3>
+            <p>{% include t.html t=rz.texto %}</p>
           </article>
           <article class="why reveal d1">
             <div class="why-n">02</div>
             <svg class="why-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="24" cy="24" r="8"/><path d="M2 24s8-14 22-14 22 14 22 14-8 14-22 14S2 24 2 24z"/></svg>
-            <h3>{{ x.marca.razones[1].titulo | escape }}</h3>
-            <p>{% include t.html t=x.marca.razones[1].texto %}</p>
+            {%- assign rz = x.marca.razones[1] %}
+            <h3>{{ rz.titulo | escape }}</h3>
+            <p>{% include t.html t=rz.texto %}</p>
           </article>
           <article class="why reveal d2">
             <div class="why-n">03</div>
             <svg class="why-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="4" y="10" width="40" height="28" rx="3"/><path d="M20 18l10 6-10 6z"/></svg>
-            <h3>{{ x.marca.razones[2].titulo | escape }}</h3>
-            <p>{% include t.html t=x.marca.razones[2].texto %}</p>
+            {%- assign rz = x.marca.razones[2] %}
+            <h3>{{ rz.titulo | escape }}</h3>
+            <p>{% include t.html t=rz.texto %}</p>
           </article>
           <article class="why reveal d3">
             <div class="why-n">04</div>
             <svg class="why-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M28 6l-4 14h14L20 42l4-16H10z"/></svg>
-            <h3>{{ x.marca.razones[3].titulo | escape }}</h3>
-            <p>{% include t.html t=x.marca.razones[3].texto %}</p>
+            {%- assign rz = x.marca.razones[3] %}
+            <h3>{{ rz.titulo | escape }}</h3>
+            <p>{% include t.html t=rz.texto %}</p>
           </article>
         </div>
       </div>
