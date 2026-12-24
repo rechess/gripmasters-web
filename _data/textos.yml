@@ -31,7 +31,7 @@ cifras:
   - numero: "454.000"
     texto: kilómetros acumulados
   - numero: "5"
-    texto: fines de semana de visibilidad
+    texto: fines de semana de carreras
   - numero: 2ª
     texto: |-
       posición en la Round 4 del
@@ -64,14 +64,14 @@ coche:
     Honda Civic
     [EK3] · #35
   texto: >-
-    Un humilde Civic preparado con el menor presupuesto posible y mucho ingenio.
-    Fiable, honesto y con más kilómetros que casi nadie en la parrilla.
+    Un Honda Civic preparado con el menor presupuesto posible y mucho ingenio.
+    Fiable, sencillo y con más kilómetros que casi nadie en la parrilla.
   ficha:
     - etiqueta: Potencia
       valor: "114"
       unidad: CV
     - etiqueta: Peso
-      valor: "1020"
+      valor: "1015"
       unidad: kg
     - etiqueta: Motor
       valor: D15Z6
@@ -115,7 +115,7 @@ marca:
         YouTube e Instagram. Tu marca vive más allá del fin de semana.
     - titulo: Tu producto, puesto a prueba
       texto: >-
-        Probamos componentes y equipamiento en condiciones de resistencia y lo
+        Probamos componentes y equipamiento en condiciones de carrera real y lo
         contamos con honestidad. El mejor banco de pruebas.
 temporada:
   antetitulo: Temporada 2027
@@ -123,15 +123,14 @@ temporada:
     Rumbo a las
     [24 horas]
   texto: >-
-    Toda esta aventura tiene un único objetivo: correr unas 24 horas con el
-    coche más barato de la parrilla. Cada carrera de 2027 es un paso hacia esa
-    meta.
+    Toda esta aventura tiene un objetivo: correr unas 24 horas con el coche más
+    barato de la parrilla. Cada carrera de 2027 es un paso hacia esa meta.
   etapas:
     - etiqueta: 2026 · Conseguido
       titulo: 2º en Castellolí
       texto: >-
         Segunda posición en la Round 4 del Amazing Classic Challenge 2026, en el
-        Circuito de Castellolí, con el coche más humilde de la parrilla.
+        Circuito de Castellolí, con el coche menos potente de la parrilla.
     - etiqueta: 2027 · En marcha
       titulo: Campeonato Catalán de Resistencia
       texto: >-
