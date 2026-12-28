@@ -1,0 +1,186 @@
+meta:
+  titulo_pestana: GripMasters — Real low-cost motorsport
+  descripcion: "GripMasters Motorsport: Honda Civic #35, the cheapest car on the grid of the Catalan Endurance Championship. We are looking for brands that want to tell this story with us."
+  compartir_titulo: "GripMasters Motorsport — Sponsor #35"
+  compartir_texto: The cheapest car on the grid. Heading for a 24-hour race. ADCC 2027 season.
+menu:
+  historia: Story
+  coche: The car
+  marca: For your brand
+  temporada: 2027 season
+  partners: Partners
+  boton: Contact us
+portada:
+  antetitulo: GripMasters Motorsport · 2027 season
+  titulo: The [cheapest car] on the grid
+  texto: "A Honda Civic with 454,000 km on the clock, a group of friends and one goal: finishing a 24-hour race. We are looking for brands that want to tell this story with us."
+  boton_principal: "Sponsor #35"
+  boton_secundario: Discover the project
+  datos:
+    - "[Catalan Endurance] Championship"
+    - "[Honda Civic EK3] · #35"
+  cuenta_atras: Next race
+cifras:
+  - numero: "454,000"
+    texto: kilometres on the clock
+  - numero: "5"
+    texto: race weekends
+  - numero: 2nd
+    texto: |-
+      place in Round 4 of the
+      Amazing Classic Challenge 2026
+  - numero: 24 h
+    texto: the ultimate goal of the project
+historia:
+  antetitulo: Our story
+  titulo: |-
+    Passion for
+    [motorsport]
+  parrafos:
+    - "[GripMasters was born from one idea:] cars, racing and the joy of motorsport should be within everyone's reach."
+    - We are a group of friends who turned that passion into a racing team. We prepare the car with our own hands and try to learn from every team around us at each race.
+    - In 2026 we took [second place in Round 4 of the Amazing Classic Challenge] at Circuito de Castellolí.
+  cita: |-
+    We don't have the fastest car,
+    but we are the team you can relate to.
+  pie_de_foto: The GripMasters team
+coche:
+  antetitulo: The car
+  titulo: |-
+    Honda Civic
+    [EK3] · #35
+  texto: A Honda Civic prepared on the smallest possible budget and plenty of ingenuity. Reliable, simple and with more kilometres than almost anyone on the grid.
+  ficha:
+    - etiqueta: Power
+      valor: "114"
+      unidad: hp
+    - etiqueta: Weight
+      valor: "1015"
+      unidad: kg
+    - etiqueta: Engine
+      valor: D15Z6
+      unidad: ""
+    - etiqueta: Mileage
+      valor: "454,000"
+      unidad: km
+  preparacion_titulo: Preparation
+  preparacion:
+    - AST 6-point roll cage
+    - GT2i FIA seats
+    - GT2i 6-point harnesses
+    - GT2i steering wheel
+    - MaXpeedingRods suspension
+    - 282 mm brakes
+    - Braided brake lines
+    - Speedline 2104 wheels
+    - AliExpress headers
+    - Spoon-style exhaust
+    - AliExpress intake
+marca:
+  antetitulo: For your brand
+  titulo: |-
+    Why race
+    with us
+  texto: Sponsoring GripMasters means linking your brand to a story of effort, enthusiasm and determination that people want to follow.
+  razones:
+    - titulo: A story that tells itself
+      texto: A Civic with 454,000 km heading for a 24-hour race. A down-to-earth, authentic and memorable story.
+    - titulo: Visibility on track and in the paddock
+      texto: "Your logo on #35 throughout the five rounds of the Catalan Endurance Championship and in every race photo."
+    - titulo: Content all year round
+      texto: Onboard videos, car preparation and the team's day-to-day on YouTube and Instagram. Your brand lives on beyond race weekend.
+    - titulo: Your product, put to the test
+      texto: We test parts and equipment in real racing conditions and report on them honestly. The best test bench there is.
+temporada:
+  antetitulo: 2027 season
+  titulo: |-
+    Heading for
+    [24 hours]
+  texto: "This whole adventure has one goal: racing a 24-hour event with the cheapest car on the grid. Every race in 2027 is a step towards it."
+  etapas:
+    - etiqueta: 2026 · Achieved
+      titulo: 2nd at Castellolí
+      texto: Second place in Round 4 of the Amazing Classic Challenge 2026, at Circuito de Castellolí, with the least powerful car on the grid.
+    - etiqueta: 2027 · Under way
+      titulo: Catalan Endurance Championship
+      texto: "Reliability, driver-change strategy and pit stops: the real test bench."
+    - etiqueta: The goal
+      titulo: A 24-hour race
+      texto: Reaching the chequered flag without an outrageous budget. With your brand on board.
+calendario:
+  antetitulo: Provisional calendar
+  titulo: 5 rounds · 5 challenges
+  texto: Catalan Endurance Championship organised by ADCC (Amazing Drives).
+  boton: ADCC official website
+  enlace: https://adcc.es/
+  etiqueta_ronda: Round
+  nota: "* Dates and circuits subject to final confirmation by the organisers (ADCC)."
+partners:
+  antetitulo: Already on board
+  titulo: |-
+    Brands already
+    racing with us
+  texto: |-
+    Thanks to them, #35 takes to the track at every race.
+    There is always room for one more.
+contacto:
+  antetitulo: Let's talk
+  titulo: |-
+    Your logo
+    on the Civic
+  parrafos:
+    - We believe in genuine relationships and in building projects together with people and brands who share our passion for motorsport.
+    - Want to follow what we do, watch our on-track videos or propose a partnership? Find us on Instagram, YouTube or by email.
+  recuadro_titulo: Let's be part of the same team
+  recuadro_texto: Partnerships, sponsorship, equipment, technical support or any proposal that makes sense for both sides.
+pie:
+  temporada: Season
+  contacto: Contact
+  lema: GripMasters · Motorsport
+ui:
+  idioma: Ver la web en castellano
+  inicio: GripMasters Motorsport, home
+  menu_principal: Main
+  menu_pie: Footer
+  menu_abrir: Open menu
+  menu_cerrar: Close menu
+  dias: days
+  horas: hours
+  min: min
+  seg: sec
+  finalizada: Finished
+  proxima: Next
+  meses:
+    - January
+    - February
+    - March
+    - April
+    - May
+    - June
+    - July
+    - August
+    - September
+    - October
+    - November
+    - December
+  fecha_corta: "{d} {m}"
+  mapa: "Map of the calendar circuits:"
+  mapa_catalunya: Catalonia
+  mapa_aragon: Aragon
+  conjuncion: and
+  foto_portada: "GripMasters' Honda Civic #35 mid-corner on track"
+  foto_equipo: The GripMasters team in the paddock
+  galeria: "Honda Civic #35 gallery"
+  galeria_fotos:
+    - Honda Civic EK3 attacking the kerb on track
+    - "Side detail with race number 35 and the Petrolheart livery"
+    - Interior with GT2i bucket seat, harnesses and roll cage
+    - "#35 racing ahead of a BMW and a Golf"
+    - Front three-quarter view of the Honda Civic EK3
+  ampliar_foto: Enlarge photo
+  visor: Photo viewer
+  cerrar: Close
+  foto_anterior: Previous photo
+  foto_siguiente: Next photo
+  visitar: Visit
+  correo: Email

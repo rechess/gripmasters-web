@@ -13,6 +13,7 @@ menu:
   coche: El coche
   marca: Para tu marca
   temporada: Temporada 2027
+  partners: Partners
   boton: Contáctanos
 portada:
   antetitulo: GripMasters Motorsport · Temporada 2027
@@ -196,3 +197,50 @@ pie:
   temporada: Temporada
   contacto: Contacto
   lema: GripMasters · Motorsport
+ui:
+  idioma: View this site in English
+  inicio: GripMasters Motorsport, inicio
+  menu_principal: Principal
+  menu_pie: Pie de página
+  menu_abrir: Abrir menú
+  menu_cerrar: Cerrar menú
+  dias: días
+  horas: horas
+  min: min
+  seg: seg
+  finalizada: Finalizada
+  proxima: Próxima
+  meses:
+    - enero
+    - febrero
+    - marzo
+    - abril
+    - mayo
+    - junio
+    - julio
+    - agosto
+    - septiembre
+    - octubre
+    - noviembre
+    - diciembre
+  fecha_corta: "{d} de {m}"
+  mapa: "Mapa con los circuitos del calendario:"
+  mapa_catalunya: Catalunya
+  mapa_aragon: Aragón
+  conjuncion: "y"
+  foto_portada: "El Honda Civic #35 de GripMasters en plena curva en circuito"
+  foto_equipo: El equipo GripMasters en el paddock
+  galeria: "Galería del Honda Civic #35"
+  galeria_fotos:
+    - Honda Civic EK3 atacando el piano en circuito
+    - Detalle lateral con el dorsal 35 y la decoración Petrolheart
+    - Interior con baquet GT2i, arneses y jaula antivuelco
+    - "El #35 en carrera por delante de un BMW y un Golf"
+    - Vista tres cuartos delantera del Honda Civic EK3
+  ampliar_foto: Ampliar foto
+  visor: Visor de fotos
+  cerrar: Cerrar
+  foto_anterior: Foto anterior
+  foto_siguiente: Foto siguiente
+  visitar: Visitar
+  correo: Correo
