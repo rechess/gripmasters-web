@@ -1,5 +1,5 @@
 meta:
-  titulo_pestana: GripMasters — Real low-cost motorsport
+  titulo_pestana: GripMasters — Motorsport low cost real
   descripcion: "GripMasters Motorsport: Honda Civic #35, the cheapest car on the grid in the Catalan Endurance Championship. We are looking for brands that want to share this story with us."
   compartir_titulo: "GripMasters Motorsport — Sponsor #35"
   compartir_texto: The cheapest car on the grid, on the road to a 24-hour race. ADCC 2027 season.
@@ -39,7 +39,7 @@ historia:
   parrafos:
     - "[GripMasters started with a simple idea:] cars, racing and the joy of motorsport should be within everyone's reach."
     - We are a group of friends who turned that passion into a racing team. We prepare the car with our own hands and try to learn from every team we race alongside.
-    - In 2026 we took [second place in Round 4 of the Amazing Classic Challenge] at Circuito de Castellolí.
+    - In 2026 we took [second place in Round 4 of the Amazing Classic Challenge] at Circuit de Castellolí.
   cita: |-
     We don't have the fastest car,
     but we're the team you can relate to.
@@ -100,7 +100,7 @@ temporada:
   etapas:
     - etiqueta: 2026 · Achieved
       titulo: 2nd at Castellolí
-      texto: Second place in Round 4 of the Amazing Classic Challenge 2026, at Circuito de Castellolí, with the least powerful car on the grid.
+      texto: Second place in Round 4 of the Amazing Classic Challenge 2026, at Circuit de Castellolí, with the least powerful car on the grid.
     - etiqueta: 2027 · Underway
       titulo: Catalan Endurance Championship
       texto: "Reliability, driver-change strategy and pit stops: the ultimate testing ground."
