@@ -89,10 +89,10 @@
     .nav-right { display:flex; align-items:center; gap:26px; }
     .lang-switch { display:inline-flex; align-items:center; gap:8px; height:40px; padding:0 12px; background:transparent; border:1px solid rgba(255,255,255,.22); color:var(--muted); font-family:var(--display); font-size:.78rem; letter-spacing:.14em; cursor:pointer; flex-shrink:0; transition:height .35s, border-color .2s; }
     .lang-switch:hover { border-color:rgba(255,255,255,.6); }
-    .lang-switch.is-en .lang-track::after { right:auto; left:2px; }
+    .lang-switch.is-en .lang-track::after { left:auto; right:2px; }
     .lang-switch .lang-opt.active { color:#fff; }
     .lang-switch .lang-track { position:relative; width:26px; height:12px; border:1px solid rgba(255,255,255,.35); transform:skewX(-20deg); }
-    .lang-switch .lang-track::after { content:""; position:absolute; top:2px; right:2px; width:8px; height:6px; background:var(--red); }
+    .lang-switch .lang-track::after { content:""; position:absolute; top:2px; left:2px; width:8px; height:6px; background:var(--red); }
     .topbar.scrolled .lang-switch { height:34px; }
     .menu-btn { display:none; background:none; border:1px solid rgba(255,255,255,.3); color:#fff; width:48px; height:44px; cursor:pointer; }
     .menu-btn span { display:block; width:20px; height:2px; background:currentColor; margin:4px auto; transition:transform .25s, opacity .25s; }
@@ -396,7 +396,7 @@
       {%- else %}
       <a class="lang-switch" id="langSwitch" href="en/" hreflang="en" lang="en" aria-label="{{ u.idioma | escape }}">
       {%- endif %}
-        <span class="lang-opt{% if page.lang == "en" %} active{% endif %}">EN</span><span class="lang-track" aria-hidden="true"></span><span class="lang-opt{% unless page.lang == "en" %} active{% endunless %}">ES</span>
+        <span class="lang-opt{% unless page.lang == "en" %} active{% endunless %}">ES</span><span class="lang-track" aria-hidden="true"></span><span class="lang-opt{% if page.lang == "en" %} active{% endif %}">EN</span>
       </a>
       <button class="menu-btn" id="menuBtn" aria-label="{{ u.menu_abrir | escape }}" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span></button>
       </div>
