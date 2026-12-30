@@ -24,13 +24,14 @@
   <meta name="description" content="{{ x.meta.descripcion | escape }}">
   <meta property="og:title" content="{{ x.meta.compartir_titulo | escape }}">
   <meta property="og:description" content="{{ x.meta.compartir_texto | escape }}">
-  <meta property="og:image" content="{{ r }}images/hero.jpg">
+  <meta property="og:image" content="https://www.gripmasters.es/images/hero.jpg">
+  <meta property="og:url" content="https://www.gripmasters.es/{% if page.lang == "en" %}en/{% endif %}">
   <title>{{ x.meta.titulo_pestana | escape }}</title>
   <link rel="preload" href="{{ r }}fonts/oswald-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{ r }}fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link href="{{ r }}fonts/fonts.css" rel="stylesheet">
-  <link rel="alternate" hreflang="es" href="https://rechess.github.io/gripmasters-web/">
-  <link rel="alternate" hreflang="en" href="https://rechess.github.io/gripmasters-web/en/">
+  <link rel="alternate" hreflang="es" href="https://www.gripmasters.es/">
+  <link rel="alternate" hreflang="en" href="https://www.gripmasters.es/en/">
   <style>
     :root {
       --ink:#0b0b0c; --ink-2:#141416; --ink-3:#1d1e21; --line:#2c2e32;
