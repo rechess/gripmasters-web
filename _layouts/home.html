@@ -24,8 +24,16 @@
   <meta name="description" content="{{ x.meta.descripcion | escape }}">
   <meta property="og:title" content="{{ x.meta.compartir_titulo | escape }}">
   <meta property="og:description" content="{{ x.meta.compartir_texto | escape }}">
-  <meta property="og:image" content="https://www.gripmasters.es/images/hero.jpg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GripMasters Motorsport">
   <meta property="og:url" content="https://www.gripmasters.es/{% if page.lang == "en" %}en/{% endif %}">
+  <meta property="og:locale" content="{% if page.lang == "en" %}en_US{% else %}es_ES{% endif %}">
+  <meta property="og:locale:alternate" content="{% if page.lang == "en" %}es_ES{% else %}en_US{% endif %}">
+  <meta property="og:image" content="https://www.gripmasters.es/images/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ u.foto_portada | escape }}">
+  <meta name="twitter:card" content="summary_large_image">
   <title>{{ x.meta.titulo_pestana | escape }}</title>
   <link rel="preload" href="{{ r }}fonts/oswald-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{ r }}fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
